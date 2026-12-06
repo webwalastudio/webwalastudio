@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import { motion } from "motion/react";
 import { RevealText, SpotlightCard, staggerParent, staggerChild } from "./fx";
 import type { LucideIcon } from "lucide-react";
@@ -14,6 +15,8 @@ type ServiceSize = "wide" | "lg" | "sm";
 
 interface ServiceItem {
   id: string;
+  /** Matches a /services/:slug page in src/data/services.ts. */
+  slug: string;
   title: string;
   description: string;
   icon: LucideIcon;
@@ -24,6 +27,7 @@ interface ServiceItem {
 const services: ServiceItem[] = [
   {
     id: "education",
+    slug: "schools-institutes",
     title: "Schools & Institutes",
     description: "Notice boards, admission forms, gallery, and parent portals structured for educational clarity.",
     icon: School,
@@ -32,6 +36,7 @@ const services: ServiceItem[] = [
   },
   {
     id: "medical",
+    slug: "medical-clinics",
     title: "Medical & Clinics",
     description: "Appointment booking, doctor profiles, and testimonials designed to build trust.",
     icon: HeartPulse,
@@ -40,6 +45,7 @@ const services: ServiceItem[] = [
   },
   {
     id: "corporate",
+    slug: "corporate-business",
     title: "Corporate Business",
     description: "Professional portfolios, team directories, and lead generation forms.",
     icon: Briefcase,
@@ -48,6 +54,7 @@ const services: ServiceItem[] = [
   },
   {
     id: "beauty",
+    slug: "salons-spas",
     title: "Salons & Spas",
     description: "Visual-heavy galleries, service menus, and easy online booking.",
     icon: Scissors,
@@ -56,6 +63,7 @@ const services: ServiceItem[] = [
   },
   {
     id: "restaurant",
+    slug: "restaurants-cafes",
     title: "Restaurants & Cafes",
     description: "Digital menus, reservation forms, and vibrant photo galleries.",
     icon: Coffee,
@@ -64,6 +72,7 @@ const services: ServiceItem[] = [
   },
   {
     id: "realestate",
+    slug: "real-estate-builders",
     title: "Real Estate & Builders",
     description: "Property listings, EMI calculators, and virtual tours built for serious buyers.",
     icon: Building2,
@@ -72,6 +81,7 @@ const services: ServiceItem[] = [
   },
   {
     id: "legal",
+    slug: "law-firms",
     title: "Law Firms",
     description: "Practice area pages, attorney profiles, and confidential case inquiry forms that build credibility.",
     icon: Scale,
@@ -80,6 +90,7 @@ const services: ServiceItem[] = [
   },
   {
     id: "accounting",
+    slug: "ca-accounting-firms",
     title: "CA & Accounting Firms",
     description: "Service breakdowns, secure document uploads, and appointment booking for tax season traffic.",
     icon: Calculator,
@@ -88,6 +99,7 @@ const services: ServiceItem[] = [
   },
   {
     id: "ecommerce",
+    slug: "ecommerce-stores",
     title: "E-Commerce Stores",
     description: "Full product catalogs, shopping carts, secure payment gateways, and inventory management setups.",
     icon: ShoppingBag,
@@ -181,6 +193,14 @@ export default function Services() {
                   >
                     {service.description}
                   </p>
+
+                  <Link
+                    to={`/services/${service.slug}`}
+                    className="inline-flex items-center gap-1 font-sans font-bold hover:text-[#6D28D9] transition-colors"
+                    style={{ fontSize: 13.5, color: "var(--violet-mid)", marginTop: 12, textDecoration: "none" }}
+                  >
+                    {service.title} websites <span aria-hidden="true">→</span>
+                  </Link>
                 </div>
 
                 {/* Every spec is always visible on every card — no truncation. */}
@@ -206,6 +226,16 @@ export default function Services() {
             );
           })}
         </div>
+
+        <p className="font-sans text-center" style={{ fontSize: 15, color: "#4B5563", marginTop: 36 }}>
+          <Link to="/services" className="font-bold hover:underline" style={{ color: "var(--violet-mid)" }}>
+            See all industry website packages
+          </Link>
+          {" · "}
+          <Link to="/locations" className="font-bold hover:underline" style={{ color: "var(--violet-mid)" }}>
+            Areas we serve across Delhi NCR
+          </Link>
+        </p>
       </div>
     </section>
   );

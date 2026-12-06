@@ -296,7 +296,7 @@ export default function Hero({ onOpenContact }: HeroProps) {
               href={GOOGLE_PROFILE_URL}
               target="_blank"
               rel="noopener noreferrer"
-              onClick={() => trackEvent("google_profile_click", { source: "hero" })}
+              onClick={() => trackEvent("google_profile_click", { cta_location: "hero" })}
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ duration: 0.6, delay: 0.5 }}

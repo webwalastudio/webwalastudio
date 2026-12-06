@@ -27,7 +27,7 @@ export function useContactModal(): ContactModalContextValue {
 
 interface PageShellProps {
   children: ReactNode;
-  /** Analytics source tag for the floating WhatsApp button's click event. */
+  /** Analytics cta_location tag for the floating WhatsApp button's click event. */
   whatsAppSource: string;
 }
 
@@ -44,7 +44,7 @@ export default function PageShell({ children, whatsAppSource }: PageShellProps) 
     setPrefilledPlan(planFocus);
     setIsContactOpen(true);
     trackEvent("consultation_open", {
-      source: planFocus?.startsWith("Final") ? "final_cta"
+      cta_location: planFocus?.startsWith("Final") ? "final_cta"
             : planFocus ? "pricing_card"
             : "general",
       plan: planFocus ?? "none",
@@ -91,7 +91,7 @@ export default function PageShell({ children, whatsAppSource }: PageShellProps) 
               rel="noopener noreferrer"
               aria-label="Chat on WhatsApp"
               style={{ position: "relative", display: "flex" }}
-              onClick={() => trackEvent("whatsapp_click", { source: whatsAppSource })}
+              onClick={() => trackEvent("whatsapp_click", { cta_location: whatsAppSource })}
               className="bg-[#25D366] text-white p-3.5 rounded-full shadow-xl hover:scale-110 active:scale-95 transition-transform duration-200"
             >
               <svg viewBox="0 0 24 24" className="h-6 w-6 fill-white" xmlns="http://www.w3.org/2000/svg">
@@ -106,7 +106,7 @@ export default function PageShell({ children, whatsAppSource }: PageShellProps) 
               href={`https://wa.me/${WA_NUMBER}?text=${WA_PREFILL}`}
               target="_blank"
               rel="noopener noreferrer"
-              onClick={() => trackEvent("whatsapp_click", { source: "mobile_bar" })}
+              onClick={() => trackEvent("whatsapp_click", { cta_location: "mobile_bar" })}
               style={{ background: "#25D366", color: "white" }}
             >
               <svg viewBox="0 0 24 24" className="h-5 w-5 fill-white" aria-hidden="true">
@@ -116,7 +116,7 @@ export default function PageShell({ children, whatsAppSource }: PageShellProps) 
             </a>
             <a
               href={PHONE_HREF}
-              onClick={() => trackEvent("phone_click", { source: "mobile_bar" })}
+              onClick={() => trackEvent("phone_click", { cta_location: "mobile_bar" })}
               style={{ background: "#1E1B4B", color: "white" }}
             >
               <Phone className="h-5 w-5" aria-hidden="true" />
