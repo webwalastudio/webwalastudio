@@ -102,7 +102,7 @@ Every page in the sitemap has now been requested at least once (`/blog/gst-billi
   - [ ] Send the **Ask for review** link to each new client on launch day
 - Directory and profile links (one or two a week):
   - [ ] Clutch
-  - [ ] GoodFirms
+  - [x] GoodFirms *(submitted 2026-12-07, awaiting approval)*
   - [ ] Justdial
   - [ ] Sulekha
   - [ ] DesignRush or Behance (3 projects as case studies)
@@ -140,10 +140,65 @@ Every page in the sitemap has now been requested at least once (`/blog/gst-billi
   - [ ] Business Profile: post this week with a link to the CA-firm post
   - [ ] Directories: Clutch and GoodFirms this week, Justdial and Sulekha next week
 
-## Check progress — around 2026-11-25
+## Check progress — around 2026-11-25 (checked 2026-12-06)
 
-- [ ] Indexing → Pages: is the **Indexed** count rising from 21?
-- [ ] Is `/blog/ca-firm-website-icai-guidelines` indexed? (URL Inspection)
-- [ ] Has the "Discovered – currently not indexed" validation moved from Started to **Passed**?
-- [ ] URL Inspection on `/blog/how-to-pick-right-web-designer`: "Page with redirect" or "URL is not on Google" with the target indexed?
-- [ ] Any new pages under "Crawled – currently not indexed"?
+- [x] Indexing → Pages: is the **Indexed** count rising from 21? **Only to 22. 12 not indexed.**
+- [x] Is `/blog/ca-firm-website-icai-guidelines` indexed? **Yes: position 7.5, 4 clicks, 147 impressions.**
+- [ ] Has the "Discovered – currently not indexed" validation moved from Started to **Passed**? **Still Started, 12 pages, unchanged since Oct 5.**
+- [ ] URL Inspection on `/blog/how-to-pick-right-web-designer`: "Page with redirect" or "URL is not on Google" with the target indexed? **Not checked. Still listed in Performance (188 impressions, position 65.8).**
+- [x] Any new pages under "Crawled – currently not indexed"? **No, 0.**
+
+## Progress — 2026-12-06
+
+**Search Console (Sep 5 – Dec 4, 3 months):** 27 clicks · 2.21k impressions · 1.2% CTR · average position 28.2. Indexed **22**, not indexed **12** (all "Discovered", none crawled). Core Web Vitals: no data (too little traffic). Breadcrumbs: 14 valid.
+
+- **Clicks are mostly from people searching the brand name.** "webwala" 6 clicks (position 2.5), "web wala" 1 (5.4). Generic searches get impressions but no clicks: "hire a web designer" 179 impressions (position 28), "hire a website designer" 137 (34), "how to hire a web designer" 106 (41), "website creation maintenance update" 94 (27).
+- **Top pages:** homepage 20 clicks / 388 impressions (position 5.2). CA-firm post 4 / 147 (7.5). `/blog/where-to-hire-web-designer` 1 / **990** (34.1), which is 45% of all impressions and the biggest opportunity. `/locations/delhi` 1 / 21 (5.3). `/locations/noida` (40.9) and `/locations/faridabad` (39.8) are buried.
+- **The 12 "Discovered" URLs (none ever crawled):** `/services`, `/services/corporate-business`, `/services/ecommerce-stores`, `/services/medical-clinics`, `/services/real-estate-builders`, `/services/restaurants-cafes` (+2 more service pages not shown in the 10-row example), `/locations`, `/blog/restaurants-online-ordering-website`, `/blog/salon-spa-website-online-booking`, `/blog/website-cost-india-vs-usa-canada-uae`. Most of the money pages are missing from Google.
+- **Cause:** the only links to the service pages were in the footer, plus the "back" links on their own child pages. Neither the homepage content nor the blog posts linked to them.
+- **Fix: PR #16** (merged 2026-12-06). Each homepage service card links to its `/services/:slug` page, the section links to the `/services` and `/locations` hubs, and every blog post now ends with a "Related services" block (mapping in `src/data/blogMeta.ts`). Confirmed in the prerendered `dist/` HTML.
+- [x] Requested indexing again for `/services`, the service pages, `/locations` and the 3 waiting blog posts, after PR #16 went live *(done 2026-12-07)*
+- [x] GoodFirms listing submitted *(2026-12-07, waiting for admin approval)*. Profile 64%: Basics 9/10, Locations, Services and Clients & Industries done. Services: Web Design 50 / Web Development 40 / E-commerce 10. Portfolios are locked until approval. The 3 entries and JPGs are ready in `~/Desktop/goodfirms-portfolio/` (not in the repo).
+
+### Google Analytics 4 (Sep 5 – Dec 5, property 539455024, open with `authuser=4`)
+
+108 users (100 new) · 270 sessions · 531 views · 38% engagement rate · 54s average engagement · **3 key events**, all on `/`.
+
+| Channel | Sessions | Engagement rate | Key events |
+|---|---|---|---|
+| Organic Search | 91 | 36% | 2 |
+| Direct | 74 | 16% | 0 |
+| Unassigned | 68 | 51% | 0 |
+| Organic Social | 34 | 59% | 1 |
+| AI Assistant | 2 | 100% | 0 |
+| Referral | 1 | 100% | 0 |
+
+- **India** 47 users, about 2 min engagement, all 3 key events. **US** 43 users, 2s engagement, which is mostly bots (Altoona, PA). Real audience: about 50–60 people in 3 months.
+- **Pages:** `/` 346 views. `/blog` 57. `/faq` 19 (1m 12s). `/locations/gurugram` 13. Master Salon post 10 (**3m 40s**, so case studies hold attention). CA-firm post 8 (**6s**, so visitors arrive from Google and leave).
+- **Tracking bug, fixed in PR #16.** Click events sent `{ source: ... }`. GA4 treats `source` as a traffic-source field, so "hero" and "floating_button" showed up as *session sources*, which probably caused much of the 68 Unassigned sessions. Renamed to `cta_location`. `trackEvent` in `src/lib/analytics.ts` now rejects reserved names at the type level.
+- [x] GA4 Admin → Custom definitions → event-scoped dimension `cta_location` *(done 2026-12-07)*
+- [ ] Mark `whatsapp_click`, `phone_click` and `lead_form_submit` as key events (Admin → Events)
+- [ ] Filter or ignore the US bot traffic when reading engagement numbers
+
+### Next actions
+
+- [ ] Client reviews: Google review now, GoodFirms once approved (start with Vrise Global)
+- [ ] GoodFirms: add the 3 portfolio entries once approved. Check Founded (2026?) and Employees ("Freelancer")
+- [ ] Directories: Clutch, Justdial, Sulekha, DesignRush. Same name, phone and address everywhere
+- [ ] `/blog/where-to-hire-web-designer`: improve it to move up from position 34 (990 impressions)
+- [ ] CA-firm post: put a call to action (WhatsApp / book a call) near the top. 6s average engagement
+- [ ] Business Profile to-dos from Oct 20 are still open (services, service areas, photos, weekly posts)
+
+## Check progress — around 2026-12-09 (GA4)
+
+- [ ] Reports → Engagement → Events → `whatsapp_click`: do `cta_location` values appear?
+
+## Check progress — around 2026-12-14 (GA4)
+
+- [ ] Traffic acquisition: is **Unassigned** shrinking? Are "hero" and "floating_button" gone as session sources?
+
+## Check progress — around 2026-12-21 (Search Console)
+
+- [ ] Indexing → Pages: is **Indexed** rising from 22? Are the service pages out of "Discovered – currently not indexed"?
+- [ ] Is GoodFirms approved? If yes, add the portfolio entries.
+- [ ] If the service pages are still "Discovered" after 3 weeks of internal links, the problem is crawl priority. More directory and backlink work is the only lever left.
