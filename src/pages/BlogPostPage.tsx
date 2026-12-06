@@ -6,6 +6,13 @@ import { useSeoMeta, useJsonLd } from "../hooks/useSeoMeta";
 import { buildBlogPostingSchema, buildBreadcrumbSchema } from "../lib/schema";
 import PageShell, { useContactModal } from "../components/PageShell";
 import { RevealText } from "../components/fx";
+import { getServiceBySlug, type ServicePageData } from "../data/services";
+import { BLOG_RELATED_SERVICES, DEFAULT_RELATED_SERVICES } from "../data/blogMeta";
+
+function getRelatedServices(postSlug: string): ServicePageData[] {
+  const slugs = BLOG_RELATED_SERVICES[postSlug] ?? DEFAULT_RELATED_SERVICES;
+  return slugs.map(getServiceBySlug).filter((s): s is ServicePageData => Boolean(s));
+}
 
 function formatDate(iso: string): string {
   return new Date(`${iso}T00:00:00`).toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" });
@@ -69,6 +76,41 @@ function BlogPostContent({ post }: { post: BlogPost }) {
           className="max-w-[720px] mx-auto blog-prose"
           dangerouslySetInnerHTML={{ __html: post.contentHtml }}
         />
+
+        <nav aria-labelledby="related-services-heading" className="max-w-[720px] mx-auto" style={{ marginTop: 56, paddingTop: 32, borderTop: "1.5px solid #E0E7FF" }}>
+          <h2 id="related-services-heading" className="font-display font-extrabold" style={{ fontSize: 20, color: "#1E1B4B", marginBottom: 16 }}>
+            Related services
+          </h2>
+          <ul className="grid gap-3 sm:grid-cols-2">
+            {getRelatedServices(post.slug).map((service) => {
+              const Icon = service.icon;
+              return (
+                <li key={service.slug}>
+                  <Link
+                    to={`/services/${service.slug}`}
+                    className="flex items-start gap-3 bg-white transition-shadow hover:shadow-[0_12px_32px_rgba(99,102,241,0.14)]"
+                    style={{ border: "1.5px solid #E0E7FF", borderRadius: 14, padding: 16, textDecoration: "none", height: "100%" }}
+                  >
+                    <Icon className="h-5 w-5 shrink-0" style={{ color: "#7C3AED", marginTop: 2 }} />
+                    <span>
+                      <span className="block font-sans font-bold" style={{ fontSize: 15, color: "#1E1B4B" }}>
+                        {service.title} websites →
+                      </span>
+                      <span className="block font-sans" style={{ fontSize: 13.5, color: "#4B5563", lineHeight: 1.55, marginTop: 4 }}>
+                        {service.shortDescription}
+                      </span>
+                    </span>
+                  </Link>
+                </li>
+              );
+            })}
+          </ul>
+          <p className="font-sans" style={{ fontSize: 14, marginTop: 16 }}>
+            <Link to="/services" className="font-bold hover:underline" style={{ color: "#7C3AED" }}>
+              Browse all website services
+            </Link>
+          </p>
+        </nav>
       </section>
 
       <section
