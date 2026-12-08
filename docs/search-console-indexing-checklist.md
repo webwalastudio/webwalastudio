@@ -102,7 +102,7 @@ Every page in the sitemap has now been requested at least once (`/blog/gst-billi
   - [ ] Send the **Ask for review** link to each new client on launch day
 - Directory and profile links (one or two a week):
   - [ ] Clutch
-  - [x] GoodFirms *(submitted 2026-12-07, awaiting approval)*
+  - [x] GoodFirms *(approved 2026-12-08: https://www.goodfirms.co/company/webwala-studio, added to `sameAs` in `index.html`)*
   - [ ] Justdial
   - [ ] Sulekha
   - [ ] DesignRush or Behance (3 projects as case studies)
@@ -182,8 +182,9 @@ Every page in the sitemap has now been requested at least once (`/blog/gst-billi
 
 ### Next actions
 
-- [ ] Client reviews: Google review now, GoodFirms once approved (start with Vrise Global)
-- [ ] GoodFirms: add the 3 portfolio entries once approved. Check Founded (2026?) and Employees ("Freelancer")
+- [ ] Client reviews: Google review now, and GoodFirms reviews now that the listing is live (start with Vrise Global)
+- [x] GoodFirms *(approved 2026-12-08)*: 3 portfolio entries added (Vrise Global, FeX Alloys, Master Salon). Profile completion 81%; the remaining steps are reviews.
+- [ ] GoodFirms: check Founded (2026?) and Employees ("Freelancer")
 - [ ] Directories: Clutch, Justdial, Sulekha, DesignRush. Same name, phone and address everywhere
 - [ ] `/blog/where-to-hire-web-designer`: improve it to move up from position 34 (990 impressions)
 - [ ] CA-firm post: put a call to action (WhatsApp / book a call) near the top. 6s average engagement
@@ -200,5 +201,5 @@ Every page in the sitemap has now been requested at least once (`/blog/gst-billi
 ## Check progress — around 2026-12-21 (Search Console)
 
 - [ ] Indexing → Pages: is **Indexed** rising from 22? Are the service pages out of "Discovered – currently not indexed"?
-- [ ] Is GoodFirms approved? If yes, add the portfolio entries.
+- [x] Is GoodFirms approved? *(yes, 2026-12-08; 3 portfolio entries added the same day)*
 - [ ] If the service pages are still "Discovered" after 3 weeks of internal links, the problem is crawl priority. More directory and backlink work is the only lever left.
