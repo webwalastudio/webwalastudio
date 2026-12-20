@@ -1,7 +1,7 @@
 import type { FaqEntry } from "../lib/schema";
 
 export const LOCATIONS_INDEX_TITLE = "Website Design Across Delhi NCR | Webwala Studio";
-export const LOCATIONS_INDEX_DESCRIPTION = "Website design agency serving Gurugram, Delhi, Noida, Faridabad & Ghaziabad. Professional websites live in 7 days, from ₹12,000 / $149.";
+export const LOCATIONS_INDEX_DESCRIPTION = "Website design agency serving Gurugram, Delhi, Noida, Faridabad & Ghaziabad. Professional websites live in 7 days, from ₹15,000 / $1,000.";
 
 export interface LocationIndustry {
   /** Slug of the matching /services/:slug page. */
@@ -40,7 +40,7 @@ export const locations: LocationPageData[] = [
     slug: "gurugram",
     cityName: "Gurugram",
     region: "Haryana",
-    seoDescription: "Website design agency based in Gurugram. In-person meetings, websites live in 7 days for schools, clinics, offices & retailers — from ₹12,000 / $149.",
+    seoDescription: "Website design agency based in Gurugram. In-person meetings, websites live in 7 days for schools, clinics, offices & retailers — from ₹15,000 / $1,000.",
     heroHeading: "Website Design in Gurugram",
     intro: [
       "Gurugram is our home base, and it's the one city where we meet clients in person — at your office, your clinic, or your school — for the kickoff, the design review, and the final walkthrough. Everything else happens on WhatsApp and video calls in between, so the 7-day timeline holds either way.",
@@ -77,7 +77,7 @@ export const locations: LocationPageData[] = [
     faqs: [
       { q: "Can we meet in person in Gurugram?", a: "Yes. Gurugram is the only city where we meet clients in person — usually for the kickoff and the final walkthrough, at your office or a convenient spot in Gurugram. Day-to-day updates happen on WhatsApp so the 7-day timeline isn't held up by scheduling." },
       { q: "Have you built websites for Gurugram businesses?", a: "Yes — for example, Vrise Global, a Gurugram EdTech company offering a 360° VR learning program for schools. You can see their live site at vriseglobal.co.in and more of our work in the portfolio on our homepage." },
-      { q: "How much does a website cost for a Gurugram business?", a: "Our pricing is the same across NCR: ₹12,000 for Starter (up to 5 pages), ₹28,000 for Professional (up to 15 pages), and ₹55,000 for Business Pro (unlimited pages and e-commerce). Domain and hosting are separate, roughly ₹800–1,500 and ₹3,000–6,000 a year." },
+      { q: "How much does a website cost for a Gurugram business?", a: "Our pricing is the same across NCR: ₹15,000 for Starter (up to 5 pages), ₹32,000 for Professional (up to 15 pages), and ₹65,000 for Business Pro (unlimited pages and e-commerce). Domain and hosting are separate, roughly ₹800–1,500 and ₹3,000–6,000 a year." },
     ],
     relatedSlugs: ["delhi", "faridabad"],
   },
@@ -85,7 +85,7 @@ export const locations: LocationPageData[] = [
     slug: "delhi",
     cityName: "Delhi",
     region: "Delhi",
-    seoDescription: "Website design for Delhi businesses — law firms, CAs, clinics, coaching institutes & retailers. Run fully online, live in 7 days, from ₹12,000 / $149.",
+    seoDescription: "Website design for Delhi businesses — law firms, CAs, clinics, coaching institutes & retailers. Run fully online, live in 7 days, from ₹15,000 / $1,000.",
     heroHeading: "Website Design in Delhi",
     intro: [
       "Delhi's market is dense and competitive across nearly every industry we work with. A patient choosing a clinic in South Delhi or a client choosing a lawyer near the Saket courts will usually compare three or four websites before calling anyone — and the one that looks outdated or loads slowly is the first to be ruled out.",
@@ -126,7 +126,7 @@ export const locations: LocationPageData[] = [
     slug: "noida",
     cityName: "Noida",
     region: "Uttar Pradesh",
-    seoDescription: "Website design for Noida & Greater Noida — IT firms, builders, D2C brands & schools. Run fully online, live in 7 days, from ₹12,000 / $149.",
+    seoDescription: "Website design for Noida & Greater Noida — IT firms, builders, D2C brands & schools. Run fully online, live in 7 days, from ₹15,000 / $1,000.",
     heroHeading: "Website Design in Noida",
     intro: [
       "Noida's business mix is unusual for NCR: IT and services companies in Sectors 62 and 63, a steady stream of residential projects along the Expressway and in Greater Noida West, and a growing number of manufacturers and D2C brands selling online. The websites we build here usually have a specific job — capture leads, list properties, or sell products — rather than just sit there looking nice.",
@@ -157,7 +157,7 @@ export const locations: LocationPageData[] = [
     faqs: [
       { q: "Do you meet clients in person in Noida?", a: "Noida projects run fully online — video calls and WhatsApp — which keeps the 7-day timeline realistic. If you'd prefer to meet face to face, we can meet in Gurugram." },
       { q: "Does a real estate website in Noida need to show RERA details?", a: "Projects registered with UP RERA should display their RERA registration number in their marketing, including on the website. We include it on every project page we build." },
-      { q: "Can my Noida manufacturing or D2C business sell directly online?", a: "Yes. Our Business Pro plan (₹55,000) includes a full online store — product catalogue, cart, payment gateway, and inventory tracking — so you can sell without relying only on marketplaces." },
+      { q: "Can my Noida manufacturing or D2C business sell directly online?", a: "Yes. Our Business Pro plan (₹65,000) includes a full online store — product catalogue, cart, payment gateway, and inventory tracking — so you can sell without relying only on marketplaces." },
     ],
     relatedSlugs: ["ghaziabad", "delhi"],
   },
@@ -165,7 +165,7 @@ export const locations: LocationPageData[] = [
     slug: "faridabad",
     cityName: "Faridabad",
     region: "Haryana",
-    seoDescription: "Website design for Faridabad manufacturers, schools, clinics & builders. Product catalogues & enquiry forms, live in 7 days, from ₹12,000 / $149.",
+    seoDescription: "Website design for Faridabad manufacturers, schools, clinics & builders. Product catalogues & enquiry forms, live in 7 days, from ₹15,000 / $1,000.",
     heroHeading: "Website Design in Faridabad",
     intro: [
       "Faridabad is one of NCR's oldest industrial cities, and a lot of the businesses here — component manufacturers, suppliers, family-run firms — have been running for decades on relationships and referrals, with nothing online beyond a directory listing. That works until a new buyer or an export enquiry goes looking for you and finds nothing credible.",
@@ -195,7 +195,7 @@ export const locations: LocationPageData[] = [
     relatedPostSlugs: ["choosing-web-design-agency-questions", "gst-billing-small-business-websites", "signs-clinic-needs-new-website"],
     faqs: [
       { q: "Do you meet clients in person in Faridabad?", a: "Faridabad projects run fully online — video calls and WhatsApp — which keeps the 7-day timeline realistic. If you'd prefer to meet face to face, we can meet in Gurugram." },
-      { q: "We're a manufacturer with no website at all. Where do we start?", a: "Most manufacturers start with our Starter (₹12,000, up to 5 pages) or Professional (₹28,000, up to 15 pages) plan: an about page, a product catalogue, certifications, and an enquiry form. A visiting card and some product photos are enough for us to begin." },
+      { q: "We're a manufacturer with no website at all. Where do we start?", a: "Most manufacturers start with our Starter (₹15,000, up to 5 pages) or Professional (₹32,000, up to 15 pages) plan: an about page, a product catalogue, certifications, and an enquiry form. A visiting card and some product photos are enough for us to begin." },
       { q: "Can you help write the content for our website?", a: "Yes. Many Faridabad businesses don't have ready-made text, so we help you pull it together from a short conversation and whatever you already have — catalogues, brochures, or price lists. It can add a little time to the 7-day timeline, depending on how much needs to be created from scratch." },
     ],
     relatedSlugs: ["gurugram", "ghaziabad"],
@@ -204,7 +204,7 @@ export const locations: LocationPageData[] = [
     slug: "ghaziabad",
     cityName: "Ghaziabad",
     region: "Uttar Pradesh",
-    seoDescription: "Website design for Ghaziabad retailers, schools, clinics, salons & restaurants in Indirapuram, Raj Nagar & beyond. Live in 7 days, from ₹12,000 / $149.",
+    seoDescription: "Website design for Ghaziabad retailers, schools, clinics, salons & restaurants in Indirapuram, Raj Nagar & beyond. Live in 7 days, from ₹15,000 / $1,000.",
     heroHeading: "Website Design in Ghaziabad",
     intro: [
       "Ghaziabad has grown into a city of large residential neighbourhoods — Indirapuram, Vaishali, Raj Nagar Extension, Crossings Republik — and the businesses that serve them: schools, clinics, salons, restaurants, and local retailers. Their customers live close by and search on their phones, which makes a fast, local-first website one of the cheapest ways to win them.",
@@ -234,7 +234,7 @@ export const locations: LocationPageData[] = [
     relatedPostSlugs: ["salon-spa-website-online-booking", "restaurants-online-ordering-website", "ecommerce-checklist-small-retailers-ncr"],
     faqs: [
       { q: "Do you meet clients in person in Ghaziabad?", a: "Ghaziabad projects run fully online — video calls and WhatsApp — which keeps the 7-day timeline realistic. If you'd prefer to meet face to face, we can meet in Gurugram." },
-      { q: "Is a website worth it for a small neighbourhood business in Ghaziabad?", a: "Usually, yes. Nearby customers search on their phones before choosing a salon, clinic, or restaurant, and a fast site with your services, prices, and location wins those searches. Our Starter plan starts at ₹12,000 with 1 month of free maintenance." },
+      { q: "Is a website worth it for a small neighbourhood business in Ghaziabad?", a: "Usually, yes. Nearby customers search on their phones before choosing a salon, clinic, or restaurant, and a fast site with your services, prices, and location wins those searches. Our Starter plan starts at ₹15,000 with 1 month of free maintenance." },
       { q: "Can I update offers or menus myself after launch?", a: "Small changes like updated offers or menus are covered free during your maintenance period (1–3 months depending on plan), and we offer affordable annual maintenance after that." },
     ],
     relatedSlugs: ["noida", "delhi"],

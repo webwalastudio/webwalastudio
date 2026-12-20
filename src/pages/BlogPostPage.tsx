@@ -153,7 +153,7 @@ export default function BlogPostPage() {
   const post = slug ? getBlogPostBySlug(slug) : undefined;
 
   return (
-    <PageShell whatsAppSource="blog_post">
+    <PageShell floatingCtaLocation="blog_post">
       {post ? <BlogPostContent post={post} /> : <NotFoundContent />}
     </PageShell>
   );

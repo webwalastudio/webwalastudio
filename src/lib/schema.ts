@@ -3,7 +3,7 @@ const SITE_NAME = "Webwala Studio";
 const LOGO_URL = `${SITE_URL}/logo.png`;
 const PHONE = "+91-98187-26094";
 const EMAIL = "support@webwalastudio.com";
-const PRICE_RANGE = "₹12,000 - ₹55,000";
+const PRICE_RANGE = "₹15,000 - ₹65,000";
 
 const NCR_CITIES = ["Gurugram", "Delhi", "Noida", "Faridabad", "Ghaziabad"];
 

@@ -4,7 +4,7 @@ slug: "website-cost-india-2026"
 date: "2026-08-21"
 updated: "2026-10-05"
 excerpt: "A realistic breakdown of what a professional business website actually costs in India in 2026 — and what changes the price."
-metaDescription: "What does a website cost in India in 2026? A realistic breakdown by plan, page count, and features — from ₹12,000 starter builds to full e-commerce stores."
+metaDescription: "What does a website cost in India in 2026? A realistic breakdown by plan, page count, and features — from ₹15,000 starter builds to full e-commerce stores."
 tags: ["pricing", "india"]
 ---
 
@@ -22,9 +22,9 @@ If you've searched for "website cost India" and landed on quotes ranging from �
 
 At [Webwala Studio](/), our pricing is structured around exactly these three factors:
 
-- **Starter (up to 5 pages)** — ₹12,000 / $149. A clean, mobile-ready site for a business that needs a credible online presence: who you are, what you do, how to reach you.
-- **Professional (up to 15 pages)** — ₹28,000 / $349. Room for a proper services breakdown, multiple locations, a blog, or a more built-out gallery — the right tier for most schools, clinics, and multi-service businesses.
-- **Business Pro (unlimited pages + e-commerce)** — ₹55,000 / $699. For businesses that need to actually sell online or run a site with continuously growing content.
+- **Starter (up to 5 pages)** — ₹15,000 / $1,000. A clean, mobile-ready site for a business that needs a credible online presence: who you are, what you do, how to reach you.
+- **Professional (up to 15 pages)** — ₹32,000 / $1,500. Room for a proper services breakdown, multiple locations, a blog, or a more built-out gallery — the right tier for most schools, clinics, and multi-service businesses.
+- **Business Pro (unlimited pages + e-commerce)** — ₹65,000 / $2,500. For businesses that need to actually sell online or run a site with continuously growing content.
 
 All three include a working, mobile-first site built and launched within 7 days, plus a free maintenance window after launch (1–3 months depending on plan) to fix bugs and make small changes at no extra cost. (Here's [what that maintenance actually covers](/blog/website-maintenance-what-needs-updating).) If you're outside India, see [how these prices compare with the USA and UAE](/blog/website-cost-india-vs-usa-canada-uae).
 

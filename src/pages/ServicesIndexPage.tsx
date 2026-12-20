@@ -117,7 +117,7 @@ function ServicesIndexContent() {
 
 export default function ServicesIndexPage() {
   return (
-    <PageShell whatsAppSource="services_index">
+    <PageShell floatingCtaLocation="services_index">
       <ServicesIndexContent />
     </PageShell>
   );

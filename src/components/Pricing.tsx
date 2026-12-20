@@ -12,8 +12,8 @@ export default function Pricing({ onOpenContact }: PricingProps) {
       id: "starter",
       name: "Starter",
       description: "Perfect for new small businesses",
-      price: "₹12,000",
-      priceUSD: "$149",
+      price: "₹15,000",
+      priceUSD: "$1,000",
       features: [
         { name: "Up to 5 Pages", active: true },
         { name: "Mobile Responsive", active: true },
@@ -28,8 +28,8 @@ export default function Pricing({ onOpenContact }: PricingProps) {
       id: "professional",
       name: "Professional",
       description: "For growing clinics, schools, etc.",
-      price: "₹28,000",
-      priceUSD: "$349",
+      price: "₹32,000",
+      priceUSD: "$1,500",
       features: [
         { name: "Up to 15 Pages", active: true },
         { name: "Mobile Responsive", active: true },
@@ -44,8 +44,8 @@ export default function Pricing({ onOpenContact }: PricingProps) {
       id: "business-pro",
       name: "Business Pro",
       description: "Full custom build & E-commerce",
-      price: "₹55,000",
-      priceUSD: "$699",
+      price: "₹65,000",
+      priceUSD: "$2,500",
       features: [
         { name: "Unlimited Pages", active: true },
         { name: "E-Commerce Setup", active: true },
@@ -250,7 +250,7 @@ function CardContent({
             className="font-sans font-semibold block mt-1"
             style={{ fontSize: 13, color: c.subtle }}
           >
-            ≈ {plan.priceUSD} USD
+            {plan.priceUSD} USD for international clients
           </span>
         </div>
 

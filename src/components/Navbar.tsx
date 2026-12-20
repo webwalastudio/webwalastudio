@@ -1,16 +1,13 @@
 import { useState, useEffect, useRef } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { motion, AnimatePresence } from "motion/react";
-import { CalendarCheck, Menu, X } from "lucide-react";
+import { Menu, X } from "lucide-react";
 import { routes, isActiveRoute } from "../routes";
-
-interface NavbarProps {
-  onOpenContact: () => void;
-}
+import WhatsAppButton from "./WhatsAppButton";
 
 const topLevelLinks = routes.filter((route) => route.navVisible);
 
-export default function Navbar({ onOpenContact }: NavbarProps) {
+export default function Navbar() {
   const { pathname } = useLocation();
   const onHomepage = pathname === "/";
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -165,14 +162,7 @@ export default function Navbar({ onOpenContact }: NavbarProps) {
 
           {/* CTA BUTTON */}
           <div className="hidden md:flex items-center">
-            <button
-              onClick={onOpenContact}
-              className="btn-shine btn-gradient inline-flex items-center justify-center gap-2"
-              style={{ padding: "10px 22px", borderRadius: 50, fontSize: 14 }}
-            >
-              <CalendarCheck className="h-4 w-4" />
-              Book a Consultation
-            </button>
+            <WhatsAppButton ctaLocation="header" size="sm" />
           </div>
 
           {/* MOBILE TRIGGER */}
@@ -267,14 +257,12 @@ export default function Navbar({ onOpenContact }: NavbarProps) {
           </nav>
 
           <div className="mt-auto">
-            <button
-              onClick={() => { setMobileMenuOpen(false); onOpenContact(); }}
-              className="btn-shine btn-gradient w-full inline-flex items-center justify-center gap-2 font-bold py-4 rounded-full"
-              style={{ fontSize: 14 }}
-            >
-              <CalendarCheck className="h-5 w-5" />
-              Book a Consultation
-            </button>
+            <WhatsAppButton
+              ctaLocation="mobile_menu"
+              tone="light"
+              className="w-full justify-center"
+              onClick={() => setMobileMenuOpen(false)}
+            />
           </div>
         </motion.div>
         )}

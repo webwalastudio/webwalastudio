@@ -179,7 +179,7 @@ export default function ServicePage() {
   const service = slug ? getServiceBySlug(slug) : undefined;
 
   return (
-    <PageShell whatsAppSource="service_page">
+    <PageShell floatingCtaLocation="service_page">
       {service ? <ServicePageContent slug={service.slug} /> : <NotFoundContent />}
     </PageShell>
   );

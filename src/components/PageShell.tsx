@@ -1,19 +1,17 @@
 import { createContext, useContext, useState, useCallback, lazy, Suspense, type ReactNode } from "react";
 import { MotionConfig } from "motion/react";
-import { Phone } from "lucide-react";
+import { CalendarCheck, Phone } from "lucide-react";
 import Navbar from "./Navbar";
 import ScrollProgress from "./ScrollProgress";
 import { trackEvent } from "../lib/analytics";
+import { PHONE_HREF } from "../lib/contact";
 
 const Footer = lazy(() => import("./Footer"));
 const ContactModal = lazy(() => import("./ContactModal"));
 
-const WA_NUMBER = "919818726094";
-const PHONE_HREF = "tel:+919818726094";
-const WA_PREFILL = encodeURIComponent("Hi Webwala Studio! 👋 I visited your website and I'm interested in getting a website built for my business. Can you help me?");
-
 interface ContactModalContextValue {
-  openContact: (planFocus?: string | null) => void;
+  /** ctaLocation overrides the analytics cta_location derived from planFocus. */
+  openContact: (planFocus?: string | null, ctaLocation?: string) => void;
 }
 
 const ContactModalContext = createContext<ContactModalContextValue | null>(null);
@@ -27,24 +25,25 @@ export function useContactModal(): ContactModalContextValue {
 
 interface PageShellProps {
   children: ReactNode;
-  /** Analytics cta_location tag for the floating WhatsApp button's click event. */
-  whatsAppSource: string;
+  /** Analytics cta_location tag for the floating consultation button. */
+  floatingCtaLocation: string;
 }
 
 /**
- * Shared page chrome (ScrollProgress, Navbar, floating WhatsApp button, Footer,
+ * Shared page chrome (ScrollProgress, Navbar, floating consultation button, Footer,
  * ContactModal) — every top-level route (home, FAQ, and future service/location/
  * blog pages) wraps its content in this instead of re-forking the boilerplate.
  */
-export default function PageShell({ children, whatsAppSource }: PageShellProps) {
+export default function PageShell({ children, floatingCtaLocation }: PageShellProps) {
   const [isContactOpen, setIsContactOpen] = useState(false);
   const [prefilledPlan, setPrefilledPlan] = useState<string | null>(null);
 
-  const openContact = useCallback((planFocus: string | null = null) => {
+  const openContact = useCallback((planFocus: string | null = null, ctaLocation?: string) => {
     setPrefilledPlan(planFocus);
     setIsContactOpen(true);
     trackEvent("consultation_open", {
-      cta_location: planFocus?.startsWith("Final") ? "final_cta"
+      cta_location: ctaLocation ? ctaLocation
+            : planFocus?.startsWith("Final") ? "final_cta"
             : planFocus ? "pricing_card"
             : "general",
       plan: planFocus ?? "none",
@@ -57,7 +56,7 @@ export default function PageShell({ children, whatsAppSource }: PageShellProps) 
         <div className="relative min-h-screen bg-bg-cream selection:bg-primary/20 selection:text-brand-navy flex flex-col justify-between">
           <ScrollProgress />
 
-          <Navbar onOpenContact={() => openContact(null)} />
+          <Navbar />
 
           <main className="flex-1 w-full flex flex-col items-stretch">
             {children}
@@ -67,10 +66,10 @@ export default function PageShell({ children, whatsAppSource }: PageShellProps) 
             <Footer />
           </Suspense>
 
-          {/* FLOATING WHATSAPP BUTTON */}
+          {/* FLOATING CONSULTATION BUTTON (desktop). WhatsApp is the hero/header CTA; see CTA_VARIANT. */}
           <div className="wa-wrapper" style={{ position: "fixed", bottom: 24, right: 24, zIndex: 50 }}>
-            <span className="wa-ring" />
-            <span className="wa-ring wa-ring-2" />
+            <span className="wa-ring cta-ring" />
+            <span className="wa-ring wa-ring-2 cta-ring" />
             <div
               className="wa-tooltip"
               style={{
@@ -83,37 +82,29 @@ export default function PageShell({ children, whatsAppSource }: PageShellProps) 
                 boxShadow: "0 4px 16px rgba(30,27,75,0.18)",
               }}
             >
-              Chat with us
+              Book free consultation
             </div>
-            <a
-              href={`https://wa.me/${WA_NUMBER}?text=${WA_PREFILL}`}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="Chat on WhatsApp"
+            <button
+              type="button"
+              aria-label="Book a free consultation"
               style={{ position: "relative", display: "flex" }}
-              onClick={() => trackEvent("whatsapp_click", { cta_location: whatsAppSource })}
-              className="bg-[#25D366] text-white p-3.5 rounded-full shadow-xl hover:scale-110 active:scale-95 transition-transform duration-200"
+              onClick={() => openContact(null, floatingCtaLocation)}
+              className="btn-gradient text-white p-3.5 rounded-full shadow-xl hover:scale-110 active:scale-95 transition-transform duration-200"
             >
-              <svg viewBox="0 0 24 24" className="h-6 w-6 fill-white" xmlns="http://www.w3.org/2000/svg">
-                <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
-              </svg>
-            </a>
+              <CalendarCheck className="h-6 w-6" aria-hidden="true" />
+            </button>
           </div>
 
-          {/* MOBILE ACTION BAR — replaces the floating button on phones */}
+          {/* MOBILE ACTION BAR: replaces the floating button on phones */}
           <nav className="mobile-action-bar" aria-label="Contact Webwala Studio">
-            <a
-              href={`https://wa.me/${WA_NUMBER}?text=${WA_PREFILL}`}
-              target="_blank"
-              rel="noopener noreferrer"
-              onClick={() => trackEvent("whatsapp_click", { cta_location: "mobile_bar" })}
-              style={{ background: "#25D366", color: "white" }}
+            <button
+              type="button"
+              onClick={() => openContact(null, "mobile_bar")}
+              className="btn-gradient"
             >
-              <svg viewBox="0 0 24 24" className="h-5 w-5 fill-white" aria-hidden="true">
-                <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
-              </svg>
-              WhatsApp
-            </a>
+              <CalendarCheck className="h-5 w-5" aria-hidden="true" />
+              Free Consultation
+            </button>
             <a
               href={PHONE_HREF}
               onClick={() => trackEvent("phone_click", { cta_location: "mobile_bar" })}

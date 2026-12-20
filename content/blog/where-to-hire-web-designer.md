@@ -20,7 +20,7 @@ A brief like this takes an hour and does two jobs: designers can quote accuratel
 
 ### 2. Set a realistic budget
 
-Website quotes in India range from ₹3,000 to ₹3,00,000, and most of that range is explained by what's included. As a rough guide, a professional small-business site from a studio typically falls between ₹12,000 for a simple 5-page site and ₹55,000 or more for e-commerce, plus domain and hosting each year. We break this down in [how much a website costs in India in 2026](/blog/website-cost-india-2026).
+Website quotes in India range from ₹3,000 to ₹3,00,000, and most of that range is explained by what's included. As a rough guide, a professional small-business site from a studio typically falls between ₹15,000 for a simple 5-page site and ₹65,000 or more for e-commerce, plus domain and hosting each year. We break this down in [how much a website costs in India in 2026](/blog/website-cost-india-2026).
 
 Decide your range before you start talking to designers. It filters candidates quickly, and it stops you from being anchored by the first number someone quotes.
 
@@ -81,7 +81,7 @@ Write a one-page brief of what the site needs to do, set a budget range, find th
 The main options are freelance marketplaces like Upwork and Fiverr, local web design studios, referrals from other business owners, portfolio sites like Behance and Instagram, and review platforms like Clutch, GoodFirms and Google Business reviews. Referrals and local studios with strong Google reviews are usually the safest starting points for a small business.
 
 **How much does it cost to hire a web designer in India?**
-Quotes range from ₹3,000 to ₹3,00,000. A professional small-business site from a studio typically costs ₹12,000–55,000 depending on pages and features, plus roughly ₹4,000–7,500 a year for domain and hosting. See our [full website cost breakdown](/blog/website-cost-india-2026).
+Quotes range from ₹3,000 to ₹3,00,000. A professional small-business site from a studio typically costs ₹15,000–65,000 depending on pages and features, plus roughly ₹4,000–7,500 a year for domain and hosting. See our [full website cost breakdown](/blog/website-cost-india-2026).
 
 **What should I give a web designer before they start?**
 Your brief, your logo, the text for each page (or a note that you need help writing it), photos of your business, products or team, and access to your domain if you already own one. Missing content is the most common reason website launches get delayed.
