@@ -177,7 +177,7 @@ Every page in the sitemap has now been requested at least once (`/blog/gst-billi
 - **Pages:** `/` 346 views. `/blog` 57. `/faq` 19 (1m 12s). `/locations/gurugram` 13. Master Salon post 10 (**3m 40s**, so case studies hold attention). CA-firm post 8 (**6s**, so visitors arrive from Google and leave).
 - **Tracking bug, fixed in PR #16.** Click events sent `{ source: ... }`. GA4 treats `source` as a traffic-source field, so "hero" and "floating_button" showed up as *session sources*, which probably caused much of the 68 Unassigned sessions. Renamed to `cta_location`. `trackEvent` in `src/lib/analytics.ts` now rejects reserved names at the type level.
 - [x] GA4 Admin → Custom definitions → event-scoped dimension `cta_location` *(done 2026-12-07)*
-- [ ] Mark `whatsapp_click`, `phone_click` and `lead_form_submit` as key events (Admin → Events)
+- [x] Mark `whatsapp_click`, `phone_click` and `lead_form_submit` as key events (Admin → Events) *(done 2026-12-20. `whatsapp_click` was already marked; `lead_form_submit` was added via Create event → "Create with code" because it hadn't fired in 28 days)*
 - [ ] Filter or ignore the US bot traffic when reading engagement numbers
 
 ### Next actions
@@ -203,3 +203,22 @@ Every page in the sitemap has now been requested at least once (`/blog/gst-billi
 - [ ] Indexing → Pages: is **Indexed** rising from 22? Are the service pages out of "Discovered – currently not indexed"?
 - [x] Is GoodFirms approved? *(yes, 2026-12-08; 3 portfolio entries added the same day)*
 - [ ] If the service pages are still "Discovered" after 3 weeks of internal links, the problem is crawl priority. More directory and backlink work is the only lever left.
+
+## Progress — 2026-12-20 (GSC data last updated 2026-12-14)
+
+- **Indexed: 22 → 24.** Not indexed **10**, all "Discovered – currently not indexed" (validation Started Oct 5, never crawled). "Crawled – currently not indexed": 0.
+- **Newly indexed:** `/locations` and `/blog/website-cost-india-vs-usa-canada-uae`.
+- **Still waiting (10):** `/services` plus 7 service pages (corporate-business, ecommerce-stores, medical-clinics, real-estate-builders, restaurants-cafes, salons-spas, schools-institutes), and 2 blogs (restaurants-online-ordering-website, salon-spa-website-online-booking). The service pages haven't moved 2 weeks after PR #16, so the remaining lever is outside links.
+- **GSC last 28 days (Nov 21 – Dec 18):** 17 clicks · 864 impressions · 2% CTR · position 23.4. Clicks are still mostly brand ("webwala" 4/35).
+- **GA4 last 28 days (Nov 22 – Dec 19):** 93 users, 107 sessions, 23% engagement. **China 42 users at 0s engagement** (bots, mostly the 68 "Direct" sessions), US 18 at 1s (bots). **India 24 users, 55% engagement, 34s**: the real audience.
+  - Unassigned down to 12 sessions (was 68 in Sep–Dec). The `cta_location` fix appears to have worked.
+  - Events: `whatsapp_click` 1, `consultation_open` 2, `google_profile_click` 2, `form_start` 1. Key events: 1.
+  - CA-firm post 10 views, 12s (was 6s). Still needs a CTA near the top.
+
+### CTA swap: WhatsApp first (from the day it deploys)
+
+Traffic is too low for a 50/50 A/B test (about 24 real users a month), so this is a before/after comparison instead.
+- **Before** (`cta_variant` "(not set)"): "Book consultation" in the hero and header; WhatsApp floating button and phone bar.
+- **After** (`cta_variant` = `whatsapp_primary`): "Chat on WhatsApp" in the hero, header and mobile menu; "Book free consultation" floating button (desktop) and phone bar, next to Call Now.
+- [ ] GA4 Admin → Custom definitions → event-scoped dimension `cta_variant`
+- [ ] After 4–6 weeks, compare (WhatsApp chats received + forms submitted) ÷ real India users, against the same length of time before the swap. Count real WhatsApp chats too; a click doesn't always mean a message was sent.

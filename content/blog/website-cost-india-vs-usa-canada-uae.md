@@ -8,7 +8,7 @@ metaDescription: "Comparing website design costs: India vs USA, Canada & UAE. Wh
 tags: ["international", "pricing", "comparison"]
 ---
 
-If you're a small business owner in the USA, Canada, or UAE comparing web design quotes, you've probably noticed a striking gap: a local agency quotes $3,000–$8,000+ for a basic business site, while an Indian agency quotes a few hundred dollars for something comparable. Here's what actually explains that gap, and what to verify before you act on it.
+If you're a small business owner in the USA, Canada, or UAE comparing web design quotes, you've probably noticed a striking gap: a local agency quotes $3,000–$8,000+ for a basic business site, while an Indian studio like ours quotes $1,000–$2,500 for something comparable. Here's what actually explains that gap, and what to verify before you act on it.
 
 ## Why the price difference is real, not a red flag
 
@@ -16,9 +16,9 @@ The difference mostly comes down to cost of living and operating costs, not corn
 
 At Webwala Studio, our pricing reflects this directly:
 
-- **Starter (up to 5 pages)** — $149
-- **Professional (up to 15 pages)** — $349
-- **Business Pro (unlimited pages + e-commerce)** — $699
+- **Starter (up to 5 pages)** — $1,000
+- **Professional (up to 15 pages)** — $1,500
+- **Business Pro (unlimited pages + e-commerce)** — $2,500
 
 All delivered in 7 days, remotely, with the same build quality regardless of where the client is based. (For what each tier includes, see [how much a website costs in India in 2026](/blog/website-cost-india-2026).)
 

@@ -1,6 +1,6 @@
 export const FAQ_TITLE = "FAQs | Webwala Studio";
 export const FAQ_DESCRIPTION =
-  "Got questions about our web design services? Find answers about pricing, timelines, maintenance, and more. Webwala Studio builds professional websites for clients in India, USA, Canada & UAE in 7 days, starting at ₹12,000 / $149.";
+  "Got questions about our web design services? Find answers about pricing, timelines, maintenance, and more. Webwala Studio builds professional websites for clients in India, USA, Canada & UAE in 7 days, starting at ₹15,000 / $1,000.";
 
 export const faqs = [
   {

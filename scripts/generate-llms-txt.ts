@@ -15,9 +15,9 @@ const SITE_URL = "https://www.webwalastudio.com";
 
 // Mirrors the plans in src/components/Pricing.tsx — update both together.
 const plans = [
-  { name: "Starter", price: "₹12,000 / $149", summary: "up to 5 pages, mobile responsive, contact form, 1 month free maintenance" },
-  { name: "Professional", price: "₹28,000 / $349", summary: "up to 15 pages, advanced forms & bookings, news/blog/notice board, 2 months free maintenance" },
-  { name: "Business Pro", price: "₹55,000 / $699", summary: "unlimited pages, e-commerce setup, payment gateway, custom integrations, 3 months free maintenance" },
+  { name: "Starter", price: "₹15,000 / $1,000", summary: "up to 5 pages, mobile responsive, contact form, 1 month free maintenance" },
+  { name: "Professional", price: "₹32,000 / $1,500", summary: "up to 15 pages, advanced forms & bookings, news/blog/notice board, 2 months free maintenance" },
+  { name: "Business Pro", price: "₹65,000 / $2,500", summary: "unlimited pages, e-commerce setup, payment gateway, custom integrations, 3 months free maintenance" },
 ];
 
 const link = (title: string, urlPath: string, desc: string) => `- [${title}](${SITE_URL}${urlPath}): ${desc}`;
@@ -27,7 +27,7 @@ const posts = [...blogPosts].sort((a, b) => (a.date < b.date ? 1 : -1));
 const lines = [
   "# Webwala Studio",
   "",
-  "> Web design and development agency based in Gurugram, India. We build fast, mobile-ready, SEO-ready business websites for schools, clinics, salons, restaurants, law and CA firms, real estate and e-commerce across Delhi NCR (Gurugram, Delhi, Noida, Faridabad, Ghaziabad), and for clients in the USA, Canada and UAE. Most sites go live in 7 days, with fixed pricing from ₹12,000 / $149.",
+  "> Web design and development agency based in Gurugram, India. We build fast, mobile-ready, SEO-ready business websites for schools, clinics, salons, restaurants, law and CA firms, real estate and e-commerce across Delhi NCR (Gurugram, Delhi, Noida, Faridabad, Ghaziabad), and for clients in the USA, Canada and UAE. Most sites go live in 7 days, with fixed pricing from ₹15,000 / $1,000.",
   "",
   "Contact: phone/WhatsApp +91 98187 26094 · email support@webwalastudio.com · Google Business Profile: https://maps.app.goo.gl/yh6dVC9XGrWq6yzw6",
   "",

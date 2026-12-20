@@ -111,7 +111,7 @@ function LocationsIndexContent() {
 
 export default function LocationsIndexPage() {
   return (
-    <PageShell whatsAppSource="locations_index">
+    <PageShell floatingCtaLocation="locations_index">
       <LocationsIndexContent />
     </PageShell>
   );

@@ -165,7 +165,7 @@ export default function FAQPage() {
   useJsonLd(buildFaqPageSchema(faqs));
 
   return (
-    <PageShell whatsAppSource="faq_page">
+    <PageShell floatingCtaLocation="faq_page">
       <FAQPageContent />
     </PageShell>
   );

@@ -1,12 +1,9 @@
 import { useState, useEffect, useRef } from "react";
 import { Link } from "react-router-dom";
 import { motion, AnimatePresence, useInView, useReducedMotion } from "motion/react";
-import { CalendarCheck, ArrowRight, ArrowUpRight, Star } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Star } from "lucide-react";
 import { trackEvent } from "../lib/analytics";
-
-interface HeroProps {
-  onOpenContact: () => void;
-}
+import WhatsAppButton from "./WhatsAppButton";
 
 const words = ["that Works", "that Sells", "that Grows", "that Converts"];
 const EASE = [0.21, 0.47, 0.32, 0.98] as const;
@@ -177,7 +174,7 @@ function ShowcaseStack() {
   );
 }
 
-export default function Hero({ onOpenContact }: HeroProps) {
+export default function Hero() {
   const [wordIndex, setWordIndex] = useState(0);
 
   useEffect(() => {
@@ -253,14 +250,7 @@ export default function Hero({ onOpenContact }: HeroProps) {
               transition={{ duration: 0.6, delay: 0.32 }}
               className="flex items-center flex-wrap gap-x-7 gap-y-4 mb-10"
             >
-              <button
-                onClick={onOpenContact}
-                className="btn-gradient inline-flex items-center gap-2"
-                style={{ padding: "16px 30px", borderRadius: 50, fontSize: 15, fontWeight: 700 }}
-              >
-                <CalendarCheck className="h-4 w-4" />
-                Book Free Consultation
-              </button>
+              <WhatsAppButton ctaLocation="hero" />
               <Link
                 to="/#portfolio"
                 className="fx-underline inline-flex items-center gap-1.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-500 focus-visible:ring-offset-2 rounded"

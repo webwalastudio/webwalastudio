@@ -28,7 +28,7 @@ export default function ContactModal({
   const [email, setEmail] = useState("");
   const [phone, setPhone] = useState("");
   const [plan, setPlan] = useState(
-    prefilledPlan || "Professional Plan (₹28,000 / $349)",
+    prefilledPlan || "Professional Plan (₹32,000 / $1,500)",
   );
   const [message, setMessage] = useState("");
   const [submitted, setSubmitted] = useState(false);
@@ -79,7 +79,7 @@ export default function ContactModal({
       setName("");
       setEmail("");
       setPhone("");
-      setPlan(prefilledPlan || "Professional Plan (₹28,000 / $349)");
+      setPlan(prefilledPlan || "Professional Plan (₹32,000 / $1,500)");
       setMessage("");
       setSubmitted(false);
       setSending(false);
@@ -207,7 +207,7 @@ export default function ContactModal({
                         className="inline-flex items-center justify-center gap-2 font-sans font-bold text-sm px-5 py-3 rounded-full border-none cursor-pointer"
                         style={{ background: "#25D366", color: "white" }}
                       >
-                        Chat on WhatsApp
+                        WhatsApp us
                       </a>
                       <button
                         onClick={onClose}
@@ -306,14 +306,14 @@ export default function ContactModal({
                         onChange={(e) => setPlan(e.target.value)}
                         className="w-full px-4 py-2.5 rounded-lg bg-white border border-brand-navy/15 text-sm font-semibold focus:outline-none focus:border-primary transition-all font-sans"
                       >
-                        <option value="Starter Plan (₹12,000 / $149)">
-                          Starter Plan (₹12,000 / $149)
+                        <option value="Starter Plan (₹15,000 / $1,000)">
+                          Starter Plan (₹15,000 / $1,000)
                         </option>
-                        <option value="Professional Plan (₹28,000 / $349)">
-                          Professional Plan (₹28,000 / $349)
+                        <option value="Professional Plan (₹32,000 / $1,500)">
+                          Professional Plan (₹32,000 / $1,500)
                         </option>
-                        <option value="Business Pro Plan (₹55,000 / $699)">
-                          Business Pro Plan (₹55,000 / $699)
+                        <option value="Business Pro Plan (₹65,000 / $2,500)">
+                          Business Pro Plan (₹65,000 / $2,500)
                         </option>
                         <option value="General Query & Consultation">
                           General Query & Consultation

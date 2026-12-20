@@ -259,7 +259,7 @@ export default function LocationPage() {
   const location = slug ? getLocationBySlug(slug) : undefined;
 
   return (
-    <PageShell whatsAppSource="location_page">
+    <PageShell floatingCtaLocation="location_page">
       {location ? <LocationPageContent slug={location.slug} /> : <NotFoundContent />}
     </PageShell>
   );

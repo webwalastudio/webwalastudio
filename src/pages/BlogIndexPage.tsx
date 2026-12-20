@@ -117,7 +117,7 @@ function BlogIndexContent() {
 
 export default function BlogIndexPage() {
   return (
-    <PageShell whatsAppSource="blog_index">
+    <PageShell floatingCtaLocation="blog_index">
       <BlogIndexContent />
     </PageShell>
   );

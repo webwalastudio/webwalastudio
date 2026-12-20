@@ -30,7 +30,7 @@ export const services: ServicePageData[] = [
     title: "Schools & Institutes",
     icon: School,
     shortDescription: "Notice boards, admission forms, gallery, and parent portals structured for educational clarity.",
-    seoDescription: "Website design for schools & educational institutes in Delhi NCR. Admission forms, parent portals, notice boards — live in 7 days, from ₹12,000 / $149.",
+    seoDescription: "Website design for schools & educational institutes in Delhi NCR. Admission forms, parent portals, notice boards — live in 7 days, from ₹15,000 / $1,000.",
     heroHeading: "Website Design for Schools & Institutes",
     intro: [
       "Parents research a school online long before they visit in person — an outdated or missing website quietly costs admissions before a single call comes in. We build school and institute websites that make admissions, notice boards, and academic information easy to find on any device.",
@@ -45,7 +45,7 @@ export const services: ServicePageData[] = [
     title: "Medical & Clinics",
     icon: HeartPulse,
     shortDescription: "Appointment booking, doctor profiles, and testimonials designed to build trust.",
-    seoDescription: "Website design for clinics & medical practices in Delhi NCR. Appointment booking, doctor profiles, patient trust — live in 7 days, from ₹12,000 / $149.",
+    seoDescription: "Website design for clinics & medical practices in Delhi NCR. Appointment booking, doctor profiles, patient trust — live in 7 days, from ₹15,000 / $1,000.",
     heroHeading: "Website Design for Clinics & Medical Practices",
     intro: [
       "Patients decide whether to trust a clinic within seconds of landing on its website. We design medical and clinic websites that lead with credibility — clear doctor profiles, real patient feedback, and an appointment process that doesn't make someone pick up the phone during work hours.",
@@ -60,7 +60,7 @@ export const services: ServicePageData[] = [
     title: "Corporate Business",
     icon: Briefcase,
     shortDescription: "Professional portfolios, team directories, and lead generation forms.",
-    seoDescription: "Corporate website design for businesses in Delhi NCR & internationally. Lead capture, team pages, service catalogs — live in 7 days, from ₹12,000 / $149.",
+    seoDescription: "Corporate website design for businesses in Delhi NCR & internationally. Lead capture, team pages, service catalogs — live in 7 days, from ₹15,000 / $1,000.",
     heroHeading: "Corporate Website Design",
     intro: [
       "A corporate website is often the first — and sometimes only — impression a prospect forms of your business before a sales call. We build corporate sites that read as established and credible from the first scroll, structured to actually generate leads instead of just sitting online.",
@@ -75,7 +75,7 @@ export const services: ServicePageData[] = [
     title: "Salons & Spas",
     icon: Scissors,
     shortDescription: "Visual-heavy galleries, service menus, and easy online booking.",
-    seoDescription: "Website design for salons & spas in Delhi NCR. Booking, service menus, before/after galleries — live in 7 days, from ₹12,000 / $149.",
+    seoDescription: "Website design for salons & spas in Delhi NCR. Booking, service menus, before/after galleries — live in 7 days, from ₹15,000 / $1,000.",
     heroHeading: "Website Design for Salons & Spas",
     intro: [
       "Salon and spa clients decide based on what they can see — your website needs to sell the experience visually before someone ever books a slot. We build image-forward sites with real before-and-after work, a clear service and pricing menu, and booking that doesn't dead-end at a phone number.",
@@ -90,7 +90,7 @@ export const services: ServicePageData[] = [
     title: "Restaurants & Cafes",
     icon: Coffee,
     shortDescription: "Digital menus, reservation forms, and vibrant photo galleries.",
-    seoDescription: "Website design for restaurants & cafes in Delhi NCR. Digital menus, reservations, food photography — live in 7 days, from ₹12,000 / $149.",
+    seoDescription: "Website design for restaurants & cafes in Delhi NCR. Digital menus, reservations, food photography — live in 7 days, from ₹15,000 / $1,000.",
     heroHeading: "Website Design for Restaurants & Cafes",
     intro: [
       "Most diners check a restaurant's menu and photos online before deciding where to eat — a site that looks dated or is missing a menu costs covers you'll never know you lost. We build contactless-menu-ready restaurant sites with real food photography, reservation requests, and a place to run seasonal offers.",
@@ -105,7 +105,7 @@ export const services: ServicePageData[] = [
     title: "Real Estate & Builders",
     icon: Building2,
     shortDescription: "Property listings, EMI calculators, and virtual tours built for serious buyers.",
-    seoDescription: "Website design for real estate & builders in Delhi NCR. Property listings, EMI calculators, virtual tours — live in 7 days, from ₹12,000 / $149.",
+    seoDescription: "Website design for real estate & builders in Delhi NCR. Property listings, EMI calculators, virtual tours — live in 7 days, from ₹15,000 / $1,000.",
     heroHeading: "Website Design for Real Estate & Builders",
     intro: [
       "Serious property buyers filter dozens of listings online before ever calling an agent or builder — your site needs to hold its own next to the major portals, not just point back to them. We build real estate websites with proper listing grids, an EMI/loan calculator buyers actually use, and virtual tour embeds that keep them on your site.",
@@ -120,7 +120,7 @@ export const services: ServicePageData[] = [
     title: "Law Firms",
     icon: Scale,
     shortDescription: "Practice area pages, attorney profiles, and confidential case inquiry forms that build credibility.",
-    seoDescription: "Website design for law firms in Delhi NCR. Practice area pages, attorney profiles, confidential inquiries — live in 7 days, from ₹12,000 / $149.",
+    seoDescription: "Website design for law firms in Delhi NCR. Practice area pages, attorney profiles, confidential inquiries — live in 7 days, from ₹15,000 / $1,000.",
     heroHeading: "Website Design for Law Firms",
     intro: [
       "Prospective clients researching a lawyer online are looking for one thing above all: credibility. We build law firm websites around clearly organized practice area pages, real attorney profiles, and a confidential inquiry form that respects how sensitive the first contact usually is.",
@@ -135,7 +135,7 @@ export const services: ServicePageData[] = [
     title: "CA & Accounting Firms",
     icon: Calculator,
     shortDescription: "Service breakdowns, secure document uploads, and appointment booking for tax season traffic.",
-    seoDescription: "Website design for CA & accounting firms in Delhi NCR. Secure document upload, tax appointment booking — live in 7 days, from ₹12,000 / $149.",
+    seoDescription: "Website design for CA & accounting firms in Delhi NCR. Secure document upload, tax appointment booking — live in 7 days, from ₹15,000 / $1,000.",
     heroHeading: "Website Design for CA & Accounting Firms",
     intro: [
       "Tax season traffic spikes fast, and a site that can't handle secure document sharing or appointment requests just pushes that load back onto phone calls and email threads. We build CA and accounting firm websites with a secure document upload portal, a clear overview of your services and practice areas, and direct appointment booking for filing season — built within ICAI's website guidelines, with no fee tables, client logos or testimonials.",
@@ -150,7 +150,7 @@ export const services: ServicePageData[] = [
     title: "E-Commerce Stores",
     icon: ShoppingBag,
     shortDescription: "Full product catalogs, shopping carts, secure payment gateways, and inventory management setups.",
-    seoDescription: "E-commerce website design for small retailers in Delhi NCR & internationally. Payment gateway, product catalog, inventory — live in 7 days, from ₹55,000 / $699.",
+    seoDescription: "E-commerce website design for small retailers in Delhi NCR & internationally. Payment gateway, product catalog, inventory — live in 7 days, from ₹65,000 / $2,500.",
     heroHeading: "E-Commerce Website Design",
     intro: [
       "Selling online means competing with marketplaces that customers already trust by default — your store has to make up that trust gap fast, on the first product page they land on. We build e-commerce sites with a real product catalog grid, secure payment gateway integration, and a shopping cart flow that doesn't lose customers at checkout.",

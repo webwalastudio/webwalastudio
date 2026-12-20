@@ -13,12 +13,10 @@
   --color-border:       #E0E7FF;
   --color-text-light:   #6B7280;
 
-  /* Display and body are deliberately different families — Bricolage Grotesque's
-     tighter apertures and optical-size axis give headings a voice Plus Jakarta
-     Sans can't. Its wght axis tops out at 800, so `font-black` (900) clamps to
-     800; that is intentional, not a bug. */
-  --font-display: "Bricolage Grotesque", "Plus Jakarta Sans", sans-serif;
-  --font-sans:    "Plus Jakarta Sans", sans-serif;
+  /* Arial everywhere (system font, nothing to download). Arial has only regular
+     and bold, so font-extrabold / font-black (800/900) render as bold. */
+  --font-display: Arial, "Helvetica Neue", Helvetica, sans-serif;
+  --font-sans:    Arial, "Helvetica Neue", Helvetica, sans-serif;
 }
 
 :root {
@@ -301,6 +299,8 @@ html { scroll-behavior: smooth; }
   pointer-events: none;
 }
 .wa-ring-2 { animation-delay: 0.7s; }
+/* Rings for the floating consultation button: brand gradient instead of WhatsApp green */
+.cta-ring { background: linear-gradient(135deg, #0EA5E9, #7C3AED); }
 .wa-wrapper .wa-tooltip {
   opacity: 0;
   transition: opacity 0.18s ease;
@@ -707,7 +707,8 @@ html { scroll-behavior: smooth; }
   border-top: 1px solid rgba(30,27,75,0.08);
   box-shadow: 0 -8px 24px rgba(30,27,75,0.06);
 }
-.mobile-action-bar a {
+.mobile-action-bar a,
+.mobile-action-bar button {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -717,6 +718,9 @@ html { scroll-behavior: smooth; }
   font-size: 15px;
   font-weight: 700;
   text-decoration: none;
+  border: none;
+  cursor: pointer;
+  font-family: inherit;
 }
 @media (min-width: 768px) { .mobile-action-bar { display: none; } }
 @media (max-width: 767px) {
@@ -740,3 +744,96 @@ html { scroll-behavior: smooth; }
 .google-rating:focus-visible { outline: 2px solid #7C3AED; outline-offset: 3px; }
 .google-rating-arrow { transition: transform 0.25s; }
 .google-rating:hover .google-rating-arrow { transform: translate(2px, -2px); }
+
+/* ── WhatsApp CTA: a sent chat message ──────────────────────────────────────
+   Bubble with a tail at the bottom left, a WhatsApp-green icon disc, and two
+   "sent" ticks that turn read-receipt blue on hover or keyboard focus. */
+.wa-bubble {
+  /* WhatsApp's dark-mode "sent message" green: white text is 7:1 on it */
+  --wa-bg: #005C4B;
+  --wa-fg: #FFFFFF;
+  --wa-tick: rgba(255, 255, 255, 0.5);
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  background: var(--wa-bg);
+  color: var(--wa-fg);
+  font-family: inherit;
+  font-weight: 700;
+  text-decoration: none;
+  border-radius: 22px 22px 22px 6px;
+  box-shadow: 0 1px 0 rgba(30, 27, 75, 0.12), 0 10px 26px -12px rgba(0, 92, 75, 0.6);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+/* The tail: a small notch that curls out of the bottom-left corner */
+.wa-bubble::before {
+  content: "";
+  position: absolute;
+  left: -7px;
+  bottom: 0;
+  width: 14px;
+  height: 14px;
+  background: var(--wa-bg);
+  clip-path: path("M14 0 C14 8 9 13 0 14 L14 14 Z");
+}
+.wa-bubble--lg { padding: 9px 18px 9px 9px; font-size: 15px; }
+.wa-bubble--sm { padding: 6px 14px 6px 6px; font-size: 14px; gap: 9px; border-radius: 18px 18px 18px 5px; }
+.wa-bubble--sm::before { left: -5px; width: 10px; height: 10px; clip-path: path("M10 0 C10 6 6.5 9.3 0 10 L10 10 Z"); }
+
+.wa-bubble--light {
+  --wa-bg: #FFFFFF;
+  --wa-fg: #1E1B4B;
+  --wa-tick: rgba(30, 27, 75, 0.35);
+  box-shadow: none;
+}
+
+.wa-bubble-icon {
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #25D366;
+  color: #1E1B4B; /* navy glyph on green: 8:1, white would be under 2:1 */
+  flex-shrink: 0;
+}
+.wa-bubble--lg .wa-bubble-icon { width: 38px; height: 38px; }
+.wa-bubble--sm .wa-bubble-icon { width: 28px; height: 28px; }
+.wa-bubble--lg .wa-bubble-glyph { width: 20px; height: 20px; }
+.wa-bubble--sm .wa-bubble-glyph { width: 15px; height: 15px; }
+
+.wa-bubble-ticks {
+  width: 18px;
+  height: 12px;
+  margin-left: 2px;
+  align-self: flex-end;
+  margin-bottom: 4px;
+  fill: none;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.wa-bubble--sm .wa-bubble-ticks { width: 15px; height: 10px; margin-bottom: 3px; }
+.wa-tick { stroke: var(--wa-tick); transition: stroke 0.25s ease; }
+.wa-tick-2 { transition-delay: 0s; }
+
+.wa-bubble:hover,
+.wa-bubble:focus-visible {
+  transform: translateY(-2px);
+  box-shadow: 0 1px 0 rgba(30, 27, 75, 0.12), 0 16px 32px -12px rgba(0, 92, 75, 0.7);
+}
+.wa-bubble--light:hover,
+.wa-bubble--light:focus-visible { box-shadow: none; }
+.wa-bubble:hover .wa-tick,
+.wa-bubble:focus-visible .wa-tick { stroke: #53BDEB; }
+.wa-bubble:hover .wa-tick-2,
+.wa-bubble:focus-visible .wa-tick-2 { transition-delay: 0.14s; }
+.wa-bubble:focus-visible {
+  outline: 3px solid #7C3AED;
+  outline-offset: 3px;
+}
+.wa-bubble:active { transform: translateY(0) scale(0.98); }
+
+@media (prefers-reduced-motion: reduce) {
+  .wa-bubble, .wa-tick { transition: none; }
+  .wa-bubble:hover, .wa-bubble:focus-visible { transform: none; }
+}

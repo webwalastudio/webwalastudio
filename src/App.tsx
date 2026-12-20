@@ -25,7 +25,7 @@ function HomeContent() {
   return (
     <>
       {/* HERO HEADER */}
-      <Hero onOpenContact={() => openContact(null)} />
+      <Hero />
 
       <Suspense fallback={<SectionShimmer />}>
         {/* SERVICES FOCUS */}
@@ -92,7 +92,7 @@ function HomeContent() {
 
 export default function App() {
   return (
-    <PageShell whatsAppSource="floating_button">
+    <PageShell floatingCtaLocation="floating_button">
       <HomeContent />
     </PageShell>
   );
