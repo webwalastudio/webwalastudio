@@ -32,6 +32,7 @@ import { locations, locationPageTitle, LOCATIONS_INDEX_TITLE, LOCATIONS_INDEX_DE
 import { blogPosts } from "../src/data/blog-posts.generated";
 import { BLOG_INDEX_TITLE, BLOG_INDEX_DESCRIPTION } from "../src/data/blogMeta";
 import { NOT_FOUND_TITLE } from "../src/routes";
+import { PAGE_JSON_LD_ATTR } from "../src/hooks/useSeoMeta";
 import { buildFaqPageSchema, buildServiceSchema, buildLocationSchema, buildBlogPostingSchema, buildBreadcrumbSchema } from "../src/lib/schema";
 
 const SITE_URL = "https://www.webwalastudio.com";
@@ -196,7 +197,7 @@ for (const page of PAGE_META) {
 
   const jsonLdEntries = Array.isArray(page.jsonLd) ? page.jsonLd : [page.jsonLd];
   const jsonLdScripts = jsonLdEntries
-    .map((entry) => `<script type="application/ld+json">${JSON.stringify(entry)}</script>`)
+    .map((entry) => `<script type="application/ld+json" ${PAGE_JSON_LD_ATTR}>${JSON.stringify(entry)}</script>`)
     .join("\n  ");
   html = html.replace(/<\/head>/, () => `${jsonLdScripts}\n  </head>`);
   html = await withRenderedRoot(html, page.path);
