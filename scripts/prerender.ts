@@ -28,7 +28,7 @@ import { execFileSync } from "child_process";
 import { pathToFileURL } from "url";
 import { faqs, FAQ_TITLE, FAQ_DESCRIPTION } from "../src/data/faqs";
 import { services, SERVICES_INDEX_TITLE, SERVICES_INDEX_DESCRIPTION } from "../src/data/services";
-import { locations, LOCATIONS_INDEX_TITLE, LOCATIONS_INDEX_DESCRIPTION } from "../src/data/locations";
+import { locations, locationPageTitle, LOCATIONS_INDEX_TITLE, LOCATIONS_INDEX_DESCRIPTION } from "../src/data/locations";
 import { blogPosts } from "../src/data/blog-posts.generated";
 import { BLOG_INDEX_TITLE, BLOG_INDEX_DESCRIPTION } from "../src/data/blogMeta";
 import { buildFaqPageSchema, buildServiceSchema, buildLocationSchema, buildBlogPostingSchema, buildBreadcrumbSchema } from "../src/lib/schema";
@@ -89,7 +89,7 @@ const PAGE_META: PageMeta[] = [
   },
   ...locations.map((location): PageMeta => ({
     path: `/locations/${location.slug}`,
-    title: `${location.heroHeading} | Webwala Studio`,
+    title: locationPageTitle(location),
     description: location.seoDescription,
     jsonLd: [
       buildLocationSchema({ cityName: location.cityName, region: location.region, path: `/locations/${location.slug}`, description: location.seoDescription }),

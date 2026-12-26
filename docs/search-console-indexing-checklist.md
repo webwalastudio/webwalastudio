@@ -220,5 +220,18 @@ Every page in the sitemap has now been requested at least once (`/blog/gst-billi
 Traffic is too low for a 50/50 A/B test (about 24 real users a month), so this is a before/after comparison instead.
 - **Before** (`cta_variant` "(not set)"): "Book consultation" in the hero and header; WhatsApp floating button and phone bar.
 - **After** (`cta_variant` = `whatsapp_primary`): "Chat on WhatsApp" in the hero, header and mobile menu; "Book free consultation" floating button (desktop) and phone bar, next to Call Now.
-- [ ] GA4 Admin → Custom definitions → event-scoped dimension `cta_variant`
+- [x] GA4 Admin → Custom definitions → event-scoped dimension `cta_variant` *(done 2026-12-20, named "CTA variant")*
 - [ ] After 4–6 weeks, compare (WhatsApp chats received + forms submitted) ÷ real India users, against the same length of time before the swap. Count real WhatsApp chats too; a click doesn't always mean a message was sent.
+
+## Progress — 2026-12-26
+
+- **Search Console indexing: no change since Dec 20.** Indexed **24**, not indexed **10** (all "Discovered – currently not indexed", validation still Started). "Crawled – currently not indexed": 0. `/services` and the 7 service pages are still waiting, 3 weeks after PR #16.
+- **GSC last 28 days (to Dec 24):** 14 clicks · 895 impressions · 1.6% CTR · position 25.5. Clicks are still brand ("webwala" 4/35).
+  - **Top pages:** homepage 9 / 123. CA-firm post 3 / 222. **`/locations/noida` 1 / 186** (Noida queries are new: "website design company in noida" 21, "web design agency noida india" 20, "web design agency noida" 17, "website development in noida" 14). `/locations/faridabad` 0 / 97, `/locations/ghaziabad` 0 / 82.
+  - `/blog/where-to-hire-web-designer` has dropped out of the top 10 pages (990 impressions in Sep–Dec). The rewrite of it in the working tree hasn't been committed or deployed yet, so it can't be the cause. Look at its own numbers in Performance → Pages.
+  - `/blog/how-to-pick-right-web-designer` (the redirected URL) still gets 65 impressions.
+- **GA4 last 28 days (Nov 28 – Dec 25):** 99 users, 129 sessions. Events: `whatsapp_click` **7** (4 users), `consultation_open` 6, `google_profile_click` 4, `form_start` 3. Key-event spikes flagged on Dec 20 and Dec 23 (3 each).
+- **GA4 last 7 days (Dec 19–25):** 21 users. India 8, US 6, China 4 (bots). Sessions: Direct 13, Organic 12, **Unassigned 12**, Organic Social 3.
+  - `floating_button / (not set)` (8) and `hero / (not set)` (3) are back as session sources. **Not a code regression:** the repo and the live bundle (`index-DQcjFLEP.js` and its chunks) send no `source` param. Most likely cause: GA4 credits a returning visitor's *direct* session to their last non-direct source, so people (probably including us, testing from Gurugram) who were tagged with the bad source before Dec 6 keep carrying it. It should fade as those users stop returning; GA4's lookback is up to 90 days, so until about early March 2027.
+- [ ] Exclude your own visits: GA4 Admin → Data streams → Configure tag settings → Define internal traffic (your IP), then activate the Internal traffic data filter. Your test clicks would also skew the WhatsApp-first comparison.
+- [ ] Noida page is getting impressions at a low position: worth strengthening `/locations/noida` (Noida-specific copy and FAQs) now that Google is testing it.

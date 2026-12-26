@@ -7,7 +7,43 @@ import { buildBlogPostingSchema, buildBreadcrumbSchema } from "../lib/schema";
 import PageShell, { useContactModal } from "../components/PageShell";
 import { RevealText } from "../components/fx";
 import { getServiceBySlug, type ServicePageData } from "../data/services";
-import { BLOG_RELATED_SERVICES, DEFAULT_RELATED_SERVICES } from "../data/blogMeta";
+import { BLOG_RELATED_SERVICES, DEFAULT_RELATED_SERVICES, BLOG_TOP_CTA } from "../data/blogMeta";
+import WhatsAppButton from "../components/WhatsAppButton";
+
+/** Splits post HTML just before its first <h2>, so a CTA can sit after the intro. */
+function splitAtFirstHeading(html: string): [string, string] {
+  const i = html.indexOf("<h2");
+  return i === -1 ? [html, ""] : [html.slice(0, i), html.slice(i)];
+}
+
+function TopCta({ heading, body, slug }: { heading: string; body: string; slug: string }) {
+  const { openContact } = useContactModal();
+  return (
+    <aside
+      aria-label="Talk to Webwala Studio"
+      className="max-w-[720px] mx-auto bg-white"
+      style={{ border: "1.5px solid #E0E7FF", borderRadius: 16, padding: "22px 24px", margin: "8px auto 36px" }}
+    >
+      <p className="font-display font-extrabold" style={{ fontSize: 18, color: "#1E1B4B", marginBottom: 6 }}>
+        {heading}
+      </p>
+      <p className="font-sans" style={{ fontSize: 15, color: "#4B5563", lineHeight: 1.65, marginBottom: 16 }}>
+        {body}
+      </p>
+      <div className="flex flex-wrap items-center gap-3">
+        <WhatsAppButton ctaLocation="blog_top" size="sm" />
+        <button
+          onClick={() => openContact(null, "blog_top")}
+          className="inline-flex items-center gap-2 font-sans font-bold hover:underline"
+          style={{ fontSize: 14, color: "#7C3AED" }}
+        >
+          <CalendarCheck className="h-4 w-4" />
+          Or book a free 15-minute call
+        </button>
+      </div>
+    </aside>
+  );
+}
 
 function getRelatedServices(postSlug: string): ServicePageData[] {
   const slugs = BLOG_RELATED_SERVICES[postSlug] ?? DEFAULT_RELATED_SERVICES;
@@ -39,6 +75,8 @@ function NotFoundContent() {
 
 function BlogPostContent({ post }: { post: BlogPost }) {
   const { openContact } = useContactModal();
+  const topCta = BLOG_TOP_CTA[post.slug];
+  const [introHtml, restHtml] = splitAtFirstHeading(post.contentHtml);
 
   useSeoMeta({ title: `${post.title} | Webwala Studio`, description: post.metaDescription, path: `/blog/${post.slug}` });
   useJsonLd([
@@ -72,10 +110,18 @@ function BlogPostContent({ post }: { post: BlogPost }) {
       </section>
 
       <section style={{ padding: "50px 5% 80px", background: "#F8FAFF" }}>
-        <div
-          className="max-w-[720px] mx-auto blog-prose"
-          dangerouslySetInnerHTML={{ __html: post.contentHtml }}
-        />
+        {topCta ? (
+          <>
+            <div className="max-w-[720px] mx-auto blog-prose" dangerouslySetInnerHTML={{ __html: introHtml }} />
+            <TopCta {...topCta} slug={post.slug} />
+            <div className="max-w-[720px] mx-auto blog-prose" dangerouslySetInnerHTML={{ __html: restHtml }} />
+          </>
+        ) : (
+          <div
+            className="max-w-[720px] mx-auto blog-prose"
+            dangerouslySetInnerHTML={{ __html: post.contentHtml }}
+          />
+        )}
 
         <nav aria-labelledby="related-services-heading" className="max-w-[720px] mx-auto" style={{ marginTop: 56, paddingTop: 32, borderTop: "1.5px solid #E0E7FF" }}>
           <h2 id="related-services-heading" className="font-display font-extrabold" style={{ fontSize: 20, color: "#1E1B4B", marginBottom: 16 }}>

@@ -641,6 +641,31 @@ html { scroll-behavior: smooth; }
 .blog-prose a:hover {
   text-decoration-color: #7C3AED;
 }
+/* Tables scroll sideways on narrow phones instead of squashing the columns. */
+.blog-prose table {
+  display: block;
+  overflow-x: auto;
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14.5px;
+  line-height: 1.55;
+  margin-bottom: 24px;
+}
+.blog-prose th, .blog-prose td {
+  border: 1px solid #E0E7FF;
+  padding: 10px 12px;
+  text-align: left;
+  vertical-align: top;
+  min-width: 120px;
+}
+.blog-prose th {
+  background: #EEF2FF;
+  color: #1E1B4B;
+  font-weight: 700;
+}
+.blog-prose tbody tr:nth-child(even) td {
+  background: #fff;
+}
 
 /* Gradient text for dark sections — light stops keep 7:1+ on navy. */
 .grad-light {

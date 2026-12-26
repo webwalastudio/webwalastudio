@@ -18,3 +18,19 @@ export const BLOG_RELATED_SERVICES: Record<string, string[]> = {
 };
 
 export const DEFAULT_RELATED_SERVICES = ["corporate-business", "ecommerce-stores", "medical-clinics", "restaurants-cafes"];
+
+/**
+ * Posts that show a WhatsApp / booking box just before their first <h2>, for
+ * posts where readers arrive from Google and leave before reaching the
+ * end-of-post CTA. Copy is per post so it matches what the reader came for.
+ */
+export const BLOG_TOP_CTA: Record<string, { heading: string; body: string }> = {
+  "ca-firm-website-icai-guidelines": {
+    heading: "Need a website that follows ICAI's guidelines?",
+    body: "We build CA firm websites with no fees, client names or testimonials on show, and still make booking an appointment easy. Ask us anything on WhatsApp.",
+  },
+  "where-to-hire-web-designer": {
+    heading: "Comparing web designers in Delhi NCR?",
+    body: "Send us your brief on WhatsApp and get a fixed quote and launch date, usually the same day. No obligation.",
+  },
+};
