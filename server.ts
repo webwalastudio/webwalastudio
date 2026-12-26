@@ -188,6 +188,15 @@ async function startServer() {
     // Serving Static files in production
     const distPath = path.join(process.cwd(), "dist");
 
+    // Same URL rules as vercel.json: one canonical form per page.
+    // "/faq/" and "/faq/index.html" -> "/faq" (308, query string kept).
+    app.get("*", (req, res, next) => {
+      const canonical = req.path.replace(/\/index\.html$/, "/").replace(/(.)\/+$/, "$1");
+      if (canonical === req.path) return next();
+      const query = req.originalUrl.slice(req.path.length);
+      res.redirect(308, canonical + query);
+    });
+
     // Serve prerendered per-route HTML (e.g. dist/faq/index.html) before
     // express.static, which would otherwise redirect "/faq" -> "/faq/".
     app.get("*", (req, res, next) => {
@@ -200,11 +209,10 @@ async function startServer() {
       next();
     });
 
-    app.use(express.static(distPath));
-    // Unknown URLs get the empty app shell, not dist/index.html (which now holds
-    // the prerendered homepage and would fail to hydrate on any other path).
-    app.get("*", (req, res) => {
-      res.sendFile(path.join(distPath, "app-shell.html"));
+    app.use(express.static(distPath, { redirect: false }));
+    // Unknown URLs get the prerendered 404 page with a real 404 status.
+    app.use((req, res) => {
+      res.status(404).sendFile(path.join(distPath, "404.html"));
     });
   }
 

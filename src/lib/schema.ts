@@ -2,10 +2,23 @@ const SITE_URL = "https://www.webwalastudio.com";
 const SITE_NAME = "Webwala Studio";
 const LOGO_URL = `${SITE_URL}/logo.png`;
 const PHONE = "+91-98187-26094";
-const EMAIL = "support@webwalastudio.com";
-const PRICE_RANGE = "₹15,000 - ₹65,000";
 
 const NCR_CITIES = ["Gurugram", "Delhi", "Noida", "Faridabad", "Ghaziabad"];
+
+/**
+ * @id of the one real business entity, declared in index.html's
+ * ProfessionalService block (address: Gurugram). Every other schema points
+ * here instead of re-declaring the business, so Google sees one business.
+ */
+export const BUSINESS_ID = `${SITE_URL}/#business`;
+
+const PROVIDER = {
+  "@type": "ProfessionalService",
+  "@id": BUSINESS_ID,
+  name: SITE_NAME,
+  url: SITE_URL,
+  telephone: PHONE,
+};
 
 export interface BreadcrumbItem {
   name: string;
@@ -59,12 +72,7 @@ export function buildServiceSchema({ name, description, path }: ServiceSchemaInp
     name: `${name} — ${SITE_NAME}`,
     description,
     url: `${SITE_URL}${path}`,
-    provider: {
-      "@type": "ProfessionalService",
-      name: SITE_NAME,
-      url: SITE_URL,
-      telephone: PHONE,
-    },
+    provider: PROVIDER,
     areaServed: NCR_CITIES.map((city) => ({ "@type": "City", name: city })),
   };
 }
@@ -76,24 +84,26 @@ export interface LocationSchemaInput {
   description: string;
 }
 
+/**
+ * A city page describes the service offered *in* that city, not an office there.
+ * The only address is Gurugram (index.html); giving each city its own
+ * PostalAddress would claim offices that don't exist, which conflicts with the
+ * Google Business Profile and Google's local business guidelines.
+ */
 export function buildLocationSchema({ cityName, region, path, description }: LocationSchemaInput) {
   return {
     "@context": "https://schema.org",
-    "@type": "ProfessionalService",
-    name: `${SITE_NAME} — Website Design in ${cityName}`,
-    image: LOGO_URL,
+    "@type": "Service",
+    name: `Website Design in ${cityName}`,
+    serviceType: "Website design and development",
     url: `${SITE_URL}${path}`,
-    telephone: PHONE,
-    email: EMAIL,
     description,
-    address: {
-      "@type": "PostalAddress",
-      addressLocality: cityName,
-      addressRegion: region,
-      addressCountry: "IN",
+    provider: PROVIDER,
+    areaServed: {
+      "@type": "City",
+      name: cityName,
+      containedInPlace: { "@type": "State", name: region },
     },
-    areaServed: { "@type": "City", name: cityName },
-    priceRange: PRICE_RANGE,
   };
 }
 

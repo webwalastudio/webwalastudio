@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { motion, AnimatePresence } from "motion/react";
+import { motion } from "motion/react";
 import { Plus, CalendarCheck } from "lucide-react";
 import { faqs, FAQ_TITLE, FAQ_DESCRIPTION } from "../data/faqs";
 import { useSeoMeta, useJsonLd } from "../hooks/useSeoMeta";
@@ -54,25 +54,22 @@ function FAQAccordion() {
               </motion.div>
             </div>
 
-            <AnimatePresence initial={false}>
-              {isOpen && (
-                <motion.div
-                  key="answer"
-                  initial={{ height: 0, opacity: 0 }}
-                  animate={{ height: "auto", opacity: 1 }}
-                  exit={{ height: 0, opacity: 0 }}
-                  transition={{ duration: 0.3, ease: [0.21, 0.47, 0.32, 0.98] }}
-                  style={{ overflow: "hidden" }}
-                  id={`faqpage-answer-${idx}`}
-                >
-                  <div style={{ padding: "0 24px 22px", borderTop: "1px solid rgba(224,231,255,0.6)", paddingTop: 16 }}>
-                    <p className="font-sans" style={{ fontSize: 14, color: "#4B5563", lineHeight: 1.75 }}>
-                      {faq.a}
-                    </p>
-                  </div>
-                </motion.div>
-              )}
-            </AnimatePresence>
+            {/* Always rendered (collapsed when closed) so every answer is in the
+                prerendered HTML and matches the FAQPage schema. */}
+            <motion.div
+              initial={false}
+              animate={isOpen ? { height: "auto", opacity: 1 } : { height: 0, opacity: 0 }}
+              transition={{ duration: 0.3, ease: [0.21, 0.47, 0.32, 0.98] }}
+              style={{ overflow: "hidden", height: isOpen ? "auto" : 0, opacity: isOpen ? 1 : 0 }}
+              id={`faqpage-answer-${idx}`}
+              aria-hidden={!isOpen}
+            >
+              <div style={{ padding: "0 24px 22px", borderTop: "1px solid rgba(224,231,255,0.6)", paddingTop: 16 }}>
+                <p className="font-sans" style={{ fontSize: 14, color: "#4B5563", lineHeight: 1.75 }}>
+                  {faq.a}
+                </p>
+              </div>
+            </motion.div>
           </motion.div>
         );
       })}

@@ -11,6 +11,7 @@ const LocationsIndexPage = lazy(() => import("./pages/LocationsIndexPage.tsx"));
 const LocationPage = lazy(() => import("./pages/LocationPage.tsx"));
 const BlogIndexPage = lazy(() => import("./pages/BlogIndexPage.tsx"));
 const BlogPostPage = lazy(() => import("./pages/BlogPostPage.tsx"));
+const NotFoundPage = lazy(() => import("./pages/NotFoundPage.tsx"));
 
 // Maps each routes.ts path to its component. Kept here (not in routes.ts) so that
 // routes.ts stays free of page-component imports — see the comment in routes.ts
@@ -45,6 +46,8 @@ export default function AppRoutes() {
               </Fragment>
             );
           })}
+          {/* Prerendered to dist/404.html, which the host serves with a 404 status. */}
+          <Route path="*" element={<NotFoundPage />} />
         </Routes>
       </Suspense>
     </>

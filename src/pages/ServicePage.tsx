@@ -5,28 +5,7 @@ import { getServiceBySlug, services } from "../data/services";
 import { useSeoMeta, useJsonLd } from "../hooks/useSeoMeta";
 import { buildServiceSchema, buildBreadcrumbSchema } from "../lib/schema";
 import PageShell, { useContactModal } from "../components/PageShell";
-
-function NotFoundContent() {
-  return (
-    <section className="relative overflow-hidden text-center" style={{ padding: "160px 5% 120px" }}>
-      <div className="relative z-10 max-w-xl mx-auto">
-        <h1 className="font-display font-black mb-5" style={{ fontSize: "clamp(30px, 4.2vw, 48px)", lineHeight: 1.08, letterSpacing: "-0.03em", color: "#1E1B4B" }}>
-          Service not found
-        </h1>
-        <p className="font-sans mb-8" style={{ fontSize: 16, color: "#4B5563", lineHeight: 1.75 }}>
-          We couldn't find that service page.
-        </p>
-        <Link
-          to="/services"
-          className="btn-shine btn-gradient inline-flex items-center justify-center gap-2 font-sans font-bold"
-          style={{ fontSize: 15, padding: "14px 32px", borderRadius: 50, textDecoration: "none" }}
-        >
-          View all services
-        </Link>
-      </div>
-    </section>
-  );
-}
+import { NotFoundContent } from "./NotFoundPage";
 
 function ServicePageContent({ slug }: { slug: string }) {
   const { openContact } = useContactModal();

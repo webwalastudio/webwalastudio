@@ -7,29 +7,11 @@ import { blogPosts } from "../data/blog-posts.generated";
 import { useSeoMeta, useJsonLd } from "../hooks/useSeoMeta";
 import { buildLocationSchema, buildBreadcrumbSchema, buildFaqPageSchema } from "../lib/schema";
 import PageShell, { useContactModal } from "../components/PageShell";
+import { NotFoundContent } from "./NotFoundPage";
 import { RevealText, SpotlightCard, staggerParent, staggerChild } from "../components/fx";
 
 const H2_STYLE = { fontSize: "clamp(20px, 2.4vw, 28px)", letterSpacing: "-0.8px", color: "#1E1B4B" };
 const BODY_STYLE = { fontSize: 16, color: "#374151", lineHeight: 1.8 };
-
-function NotFoundContent() {
-  return (
-    <section className="relative overflow-hidden text-center" style={{ padding: "160px 5% 120px" }}>
-      <div className="relative z-10 max-w-xl mx-auto">
-        <h1 className="font-display font-black mb-5" style={{ fontSize: "clamp(30px, 4.2vw, 48px)", lineHeight: 1.08, letterSpacing: "-0.03em", color: "#1E1B4B" }}>
-          Location not found
-        </h1>
-        <Link
-          to="/locations"
-          className="btn-shine btn-gradient inline-flex items-center justify-center gap-2 font-sans font-bold"
-          style={{ fontSize: 15, padding: "14px 32px", borderRadius: 50, textDecoration: "none" }}
-        >
-          View all locations
-        </Link>
-      </div>
-    </section>
-  );
-}
 
 function LocationPageContent({ slug }: { slug: string }) {
   const { openContact } = useContactModal();

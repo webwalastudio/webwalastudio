@@ -1,5 +1,8 @@
 {
+  "trailingSlash": false,
   "redirects": [
+    { "source": "/index.html", "destination": "/", "permanent": true },
+    { "source": "/:path*/index.html", "destination": "/:path*", "permanent": true },
     { "source": "/blog/how-to-pick-right-web-designer", "destination": "/blog/choosing-web-design-agency-questions", "permanent": true }
   ],
   "rewrites": [
@@ -9,7 +12,6 @@
     { "source": "/locations", "destination": "/locations/index.html" },
     { "source": "/locations/:slug", "destination": "/locations/:slug/index.html" },
     { "source": "/blog", "destination": "/blog/index.html" },
-    { "source": "/blog/:slug", "destination": "/blog/:slug/index.html" },
-    { "source": "/(.*)", "destination": "/app-shell.html" }
+    { "source": "/blog/:slug", "destination": "/blog/:slug/index.html" }
   ]
 }
