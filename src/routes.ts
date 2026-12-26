@@ -47,3 +47,6 @@ export function isActiveRoute(pathname: string, routePath: string): boolean {
   if (routePath === "/") return pathname === "/";
   return pathname === routePath || pathname.startsWith(`${routePath}/`);
 }
+
+/** <title> of the "page not found" page (dist/404.html and unknown slugs). */
+export const NOT_FOUND_TITLE = "Page not found | Webwala Studio";

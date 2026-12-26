@@ -8,8 +8,8 @@
 // page-specific JSON-LD, and filling #root with the page's server-rendered markup
 // (via the SSR bundle in dist-ssr/, built from src/entry-server.tsx), so crawlers
 // see the real page content and metadata without executing JS. main.tsx then
-// hydrates that markup. The untouched shell is kept as dist/app-shell.html for
-// unknown URLs (see vercel.json / server.ts). The client-side useSeoMeta/useJsonLd hooks
+// hydrates that markup. Unknown URLs get dist/404.html (the "*" route, noindex),
+// which the host serves with a 404 status (see vercel.json / server.ts). The client-side useSeoMeta/useJsonLd hooks
 // (src/hooks/useSeoMeta.ts) keep the same tags in sync during SPA navigation.
 // Also generates dist/sitemap.xml from the same expanded page list, so it can't
 // go stale independently of the actual content (see public/robots.txt for the
@@ -31,6 +31,7 @@ import { services, SERVICES_INDEX_TITLE, SERVICES_INDEX_DESCRIPTION } from "../s
 import { locations, locationPageTitle, LOCATIONS_INDEX_TITLE, LOCATIONS_INDEX_DESCRIPTION } from "../src/data/locations";
 import { blogPosts } from "../src/data/blog-posts.generated";
 import { BLOG_INDEX_TITLE, BLOG_INDEX_DESCRIPTION } from "../src/data/blogMeta";
+import { NOT_FOUND_TITLE } from "../src/routes";
 import { buildFaqPageSchema, buildServiceSchema, buildLocationSchema, buildBlogPostingSchema, buildBreadcrumbSchema } from "../src/lib/schema";
 
 const SITE_URL = "https://www.webwalastudio.com";
@@ -138,10 +139,6 @@ if (!fs.existsSync(sourceHtmlPath)) {
 
 const sourceHtml = fs.readFileSync(sourceHtmlPath, "utf-8");
 
-// Keep the bare shell for unknown URLs before dist/index.html is overwritten
-// with the prerendered homepage below.
-fs.writeFileSync(path.join(distPath, "app-shell.html"), sourceHtml, "utf-8");
-
 const ssrEntryPath = path.join(process.cwd(), "dist-ssr", "entry-server.js");
 if (!fs.existsSync(ssrEntryPath)) {
   console.error("prerender: dist-ssr/entry-server.js not found — run vite build --ssr src/entry-server.tsx --outDir dist-ssr first.");
@@ -163,10 +160,25 @@ async function withRenderedRoot(html: string, routePath: string): Promise<string
 
 fs.writeFileSync(sourceHtmlPath, await withRenderedRoot(sourceHtml, "/"), "utf-8");
 
+
 // Function replacers only, never string patterns — page copy can contain a literal
 // "$" + digits (e.g. "$149"), which String.replace would misread as a backreference.
 function swap(html: string, re: RegExp, value: string): string {
   return html.replace(re, (_match, p1: string, p2: string) => p1 + value + p2);
+}
+
+// 404 page for unknown URLs. Vercel serves dist/404.html with a 404 status when
+// nothing else matches; server.ts does the same. No canonical (a 404 has no
+// canonical URL) and noindex, so it can never be indexed as a duplicate.
+{
+  let html = sourceHtml;
+  html = html.replace(/<title>.*?<\/title>/s, `<title>${NOT_FOUND_TITLE}</title>`);
+  html = html.replace(/\s*<link\s+rel="canonical"[^>]*>/, "");
+  html = html.replace(/\s*<meta\s+property="og:url"[^>]*>/, "");
+  html = swap(html, /(<meta\s+name="robots"\s+content=")[^"]*(")/, "noindex, follow");
+  // The homepage's business JSON-LD in the shell stays: it describes the site, not this page.
+  html = await withRenderedRoot(html, "/404");
+  fs.writeFileSync(path.join(distPath, "404.html"), html, "utf-8");
 }
 
 for (const page of PAGE_META) {
@@ -194,7 +206,7 @@ for (const page of PAGE_META) {
   fs.mkdirSync(outDir, { recursive: true });
   fs.writeFileSync(outHtmlPath, html, "utf-8");
 }
-console.log(`prerender: wrote ${PAGE_META.length + 1} route(s) under dist/ (with rendered content)`);
+console.log(`prerender: wrote ${PAGE_META.length + 1} route(s) + 404.html under dist/ (with rendered content)`);
 
 // --- Sitemap ---
 
