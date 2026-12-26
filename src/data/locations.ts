@@ -3,6 +3,15 @@ import type { FaqEntry } from "../lib/schema";
 export const LOCATIONS_INDEX_TITLE = "Website Design Across Delhi NCR | Webwala Studio";
 export const LOCATIONS_INDEX_DESCRIPTION = "Website design agency serving Gurugram, Delhi, Noida, Faridabad & Ghaziabad. Professional websites live in 7 days, from ₹15,000 / $1,000.";
 
+/**
+ * <title> for a city page. Says "Website Design & Development Agency in <city>"
+ * because that's how people search (GSC, Dec 2026: "web design agency noida",
+ * "website development in noida"), while the H1 stays short.
+ */
+export function locationPageTitle(location: Pick<LocationPageData, "cityName">): string {
+  return `Website Design & Development Agency in ${location.cityName} | Webwala Studio`;
+}
+
 export interface LocationIndustry {
   /** Slug of the matching /services/:slug page. */
   serviceSlug: string;

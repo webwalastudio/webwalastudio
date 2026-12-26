@@ -1,7 +1,7 @@
 import { useParams, Link } from "react-router-dom";
 import { motion } from "motion/react";
 import { CalendarCheck, MapPin, ArrowRight, ExternalLink } from "lucide-react";
-import { getLocationBySlug, locations } from "../data/locations";
+import { getLocationBySlug, locations, locationPageTitle } from "../data/locations";
 import { services } from "../data/services";
 import { blogPosts } from "../data/blog-posts.generated";
 import { useSeoMeta, useJsonLd } from "../hooks/useSeoMeta";
@@ -41,7 +41,7 @@ function LocationPageContent({ slug }: { slug: string }) {
   });
   const relatedPosts = location.relatedPostSlugs.flatMap((postSlug) => blogPosts.filter((post) => post.slug === postSlug));
 
-  useSeoMeta({ title: `${location.heroHeading} | Webwala Studio`, description: location.seoDescription, path: `/locations/${location.slug}` });
+  useSeoMeta({ title: locationPageTitle(location), description: location.seoDescription, path: `/locations/${location.slug}` });
   useJsonLd([
     buildLocationSchema({ cityName: location.cityName, region: location.region, path: `/locations/${location.slug}`, description: location.seoDescription }),
     buildBreadcrumbSchema([
